@@ -154,6 +154,49 @@ collections:
           - {label: "Axuda cuberta", value: "cuberta"}
           - {label: "Pechada", value: "pechada"}
       - {label: "Publicar na web", name: "publicado", widget: "boolean", default: false}
+  - name: "intercambio"
+    label: "De man en man · artigos gratuítos"
+    label_singular: "Artigo gratuíto"
+    description: "Publicacións revisadas pola ANPA. Nunca poñas aquí nomes, correos, teléfonos, enderezos nin fotos con persoas ou datos identificativos: GitHub e as imaxes son públicos. As ofertas das familias chegan por Netlify Forms e publícanse manualmente."
+    folder: "O_Castineiro_Web_ANPA_GitHub/content/intercambio"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    identifier_field: "titulo"
+    fields:
+      - {label: "Nome do artigo", name: "titulo", widget: "string", hint: "Ex.: Lote de contos infantís. Sen nomes das familias."}
+      - label: "Categoría"
+        name: "categoria"
+        widget: "select"
+        options:
+          - {label: "Libros", value: "libros"}
+          - {label: "Material escolar", value: "material"}
+          - {label: "Roupa", value: "roupa"}
+          - {label: "Crianza (non cadeiras de coche)", value: "crianza"}
+          - {label: "Xoguetes", value: "xoguetes"}
+          - {label: "Outros", value: "outros"}
+      - {label: "Descrición pública", name: "descripcion", widget: "text", hint: "Describe estado, talla, idade ou outros detalles. Non incluír datos de contacto."}
+      - label: "Conservación"
+        name: "condicion"
+        widget: "select"
+        default: "Bo estado"
+        options:
+          - {label: "Moi bo estado", value: "Moi bo estado"}
+          - {label: "Bo estado", value: "Bo estado"}
+          - {label: "Sinais de uso (funcional e seguro)", value: "Sinais de uso"}
+      - {label: "Fotografía", name: "imaxe", widget: "image", required: false, hint: "Fotografía só do artigo. Evita persoas, nomes, direccións ou etiquetas identificativas. As imaxes subidas a Media son públicas."}
+      - {label: "Texto alternativo da fotografía", name: "imaxe_alt", widget: "string", required: false, hint: "Ex.: Abrigo impermeable vermello visto de fronte."}
+      - {label: "Data de publicación", name: "data", widget: "datetime", required: false, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false}
+      - label: "Estado do artigo"
+        name: "estado"
+        widget: "select"
+        default: "dispoñible"
+        options:
+          - {label: "Dispoñible", value: "dispoñible"}
+          - {label: "Reservado", value: "reservado"}
+          - {label: "Entregado (oculto do taboleiro)", value: "entregado"}
+      - {label: "Publicar na web", name: "publicado", widget: "boolean", default: false, hint: "A publicación é manual. Sen nomes nin datos persoais."}
   - name: "transparencia"
     label: "Transparencia · documentos"
     label_singular: "Publicación"
