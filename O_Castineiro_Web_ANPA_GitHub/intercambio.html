@@ -121,7 +121,7 @@ function render(){
  const frag=document.createDocumentFragment();
  for(const x of list){
   const card=element('article','card');const media=element('div','card-image');const photo=photoPath(x.imaxe);
-  const placeholder=()=>{media.replaceChildren();const block=element('div','fallback');const logo=document.createElement('img');logo.src='/assets/rama.webp';logo.alt='';block.append(logo,element('span','','Sen fotografía'));media.append(block)};
+  const placeholder=()=>{const flag=media.querySelector('.card-flag');media.replaceChildren();const block=element('div','fallback');const logo=document.createElement('img');logo.src='/assets/rama.webp';logo.alt='';block.append(logo,element('span','','Sen fotografía'));media.append(block);if(flag)media.append(flag)};
   if(photo){const img=document.createElement('img');img.src=photo;img.loading='lazy';img.alt=x.imaxe_alt||'Fotografía do artigo: '+x.titulo;img.onerror=placeholder;media.append(img)}else placeholder();
   const flag=element('span','card-flag'+(x.estado==='reservado'?' reservado':''),x.estado==='reservado'?'RESERVADO':'GRATUÍTO');
   media.append(flag);card.append(media);
