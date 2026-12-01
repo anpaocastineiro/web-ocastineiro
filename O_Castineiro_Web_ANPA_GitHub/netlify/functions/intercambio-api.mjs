@@ -38,9 +38,9 @@ export default async function handler(request){
     const result=await response.json();
     if(mode==='feed'){
       if(!Array.isArray(result?.items)) return fail(502,'Catálogo temporalmente non dispoñible.');
-      return json({items:result.items.filter(x=>x&&x.publicado===true&&['dispoñible','reservado'].includes(x.estado)).map(x=>Object.fromEntries(publicKeys.filter(k=>Object.hasOwn(x,k)).map(k=>[k,x[k]])))});
+      return json({local:result?.local===true,items:result.items.filter(x=>x&&x.publicado===true&&['dispoñible','reservado'].includes(x.estado)).map(x=>Object.fromEntries(publicKeys.filter(k=>Object.hasOwn(x,k)).map(k=>[k,x[k]])))});
     }
-    if(mode==='capabilities') return json({direct:result?.direct===true,version:Number(result?.version)||0});
+    if(mode==='capabilities') return json({direct:result?.direct===true,version:Number(result?.version)||0,local:result?.local===true,moderacion:result?.moderacion===true});
     if(typeof result?.ok!=='boolean') return fail(502,'Non se puido confirmar o resultado. Revisa o taboleiro antes de repetir.');
     return json({ok:result.ok,message:typeof result.message==='string'?result.message:'Resultado recibido.'});
   }catch{return fail(502,'Non se puido confirmar o resultado. Revisa o taboleiro antes de repetir.');}
