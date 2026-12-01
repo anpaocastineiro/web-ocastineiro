@@ -196,6 +196,16 @@ collections:
           - {label: "Dispoñible", value: "dispoñible"}
           - {label: "Reservado", value: "reservado"}
           - {label: "Entregado (oculto do taboleiro)", value: "entregado"}
+      - label: "Modalidade de entrega confirmada"
+        name: "modalidade"
+        widget: "select"
+        default: "directa"
+        options:
+          - {label: "Entrega directa", value: "directa"}
+          - {label: "Punto de recollida (confirmar local antes)", value: "local"}
+          - {label: "Ambas", value: "ambas"}
+      - {label: "Referencia pública da oferta (DEM-UUID)", name: "referencia", widget: "string", required: false, hint: "Copiar a referencia do formulario privado. Nunca copiar correos ou datos de contacto."}
+      - {label: "Exemplo ficticio (non permite solicitudes)", name: "exemplo", widget: "boolean", default: false}
       - {label: "Publicar na web", name: "publicado", widget: "boolean", default: false, hint: "A publicación é manual. Sen nomes nin datos persoais."}
   - name: "transparencia"
     label: "Transparencia · documentos"

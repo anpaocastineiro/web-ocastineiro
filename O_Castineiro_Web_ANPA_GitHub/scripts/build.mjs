@@ -30,11 +30,11 @@ const intercambio=(await readItems('intercambio')).filter(x=>estadosIntercambio.
 intercambio.sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
 const fotoSegura=(v)=>typeof v==='string'&&/^\/assets\/uploads\/[^?#"'<>\\]+\.(?:jpe?g|png|webp)$/i.test(v)?v:'';
 await writeFile(path.join(out,'content','intercambio.json'),JSON.stringify({
-  items:intercambio.map(({id,titulo,categoria,descripcion,condicion,imaxe,imaxe_alt,data,estado})=>({
+  items:intercambio.map(({id,titulo,categoria,descripcion,condicion,imaxe,imaxe_alt,data,estado,modalidade,referencia,exemplo})=>({
     id:String(id||''),titulo:String(titulo||'').trim(),categoria,descripcion:typeof descripcion==='string'?descripcion:'',
     condicion:typeof condicion==='string'?condicion:'',imaxe:fotoSegura(imaxe),
     imaxe_alt:typeof imaxe_alt==='string'?imaxe_alt:'',data:typeof data==='string'?data:'',
-    estado,publicado:true
+    estado,modalidade:['directa','local','ambas'].includes(modalidade)?modalidade:'directa',referencia:typeof referencia==='string'&&/^DEM-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(referencia)?referencia:'',exemplo:exemplo===true,publicado:true
   }))
 },null,2)+'\n');
 const categoriasTransparencia=new Set(['estatutos','actas','contas']);
