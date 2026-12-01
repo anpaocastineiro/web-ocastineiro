@@ -62,18 +62,18 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
 </div><p>O punto de recollida e o estante libre están en preparación. Non deixes artigos sen confirmación. Consultas: <a href="mailto:anpa.o.castineiro@gmail.com">anpa.o.castineiro@gmail.com</a>.</p></div></section>
 <section class="container"><div class="how"><h2>Como funciona?</h2><div class="steps">
  <div><strong>01</strong><span>Ofreces algo de balde a través dun formulario, con fotografía se queres.</span></div>
- <div><strong>02</strong><span>A ANPA revisa a proposta e publícaa sen os teus datos persoais.</span></div>
- <div><strong>03</strong><span>Outra familia preme «Interésame» e escolle a modalidade de entrega dispoñible.</span></div>
+ <div><strong>02</strong><span>O artigo publícase automaticamente se cumpre as normas, sen os teus datos persoais.</span></div>
+ <div><strong>03</strong><span>Outra familia preme «Interésame» e o artigo queda reservado ao enviar a solicitude.</span></div>
  <div><strong>04</strong><span>Acordades a entrega ou solicitades unha recollida no local. Cando se confirme a entrega, retiramos o artigo do taboleiro.</span></div>
  </div></div></section>
-<section class="rules"><div class="container"><h2>Compartir con coidado.</h2><p>Este espazo é para <strong>doazóns completamente gratuítas</strong>. Os obxectos deben estar limpos, en bo estado e ser seguros. A ANPA revisa as publicacións antes de facelas visibles, non transporta artigos nin certifica a súa seguridade. O depósito temporal no local require confirmación previa.</p>
+<section class="rules"><div class="container"><h2>Compartir con coidado.</h2><p>Este espazo é para <strong>doazóns completamente gratuítas</strong>. Os obxectos deben estar limpos, en bo estado e ser seguros. A publicación é automática e a moderación é posterior. A ANPA non transporta artigos nin certifica a súa seguridade. O depósito temporal no local require confirmación previa.</p>
  <p class="minor">Non se admiten alimentos, medicamentos, aparellos eléctricos, cascos de protección, artigos danados ou retirados do mercado, nin sistemas de retención infantil para coches de segunda man. No local só se admiten artigos pequenos e limpos con autorización previa. Nas fotografías evita mostrar persoas, nomes de crianzas, etiquetas con datos e enderezos. A ANPA poderá rexeitar publicacións que non cumpran estas condicións.</p>
  <p class="minor">Non se publican nomes, teléfonos nin correos das familias. A participación é voluntaria e non require ser socia da ANPA.</p></div></section>
 </main>
 <footer><div class="container footer-wrap"><div><strong>O Castiñeiro · De man en man</strong><p>Falamos · Escoitamos · Facemos</p></div><div><a href="/privacidade.html">Política de privacidade</a> · <a href="/">Volver á web</a></div></div></footer>
 <dialog id="modalOfrecer" aria-labelledby="offerTitle"><div class="dialog-inner">
  <div class="dialog-top"><h2 id="offerTitle">Quero ofrecer algo</h2><button class="dialog-close" type="button" data-close="modalOfrecer" aria-label="Pechar">×</button></div>
- <p class="dialog-intro">Grazas por compartir! Envía a túa proposta e a ANPA revisaraa. <strong>Non se publica automaticamente</strong>. O teu correo só se utilizará para xestionar o intercambio. Na entrega directa poderás recibir o correo dunha familia interesada que autorice expresamente compartilo.</p>
+ <p class="dialog-intro">Grazas por compartir! Se cumpre as normas, a oferta publicarase <strong>ao enviar este formulario</strong>. Recibirás un aviso por correo, sen confirmar ningunha ligazón. O teu correo non se publica.</p>
  <form name="intercambio-ofrecer" method="POST" action="/__forms.html" enctype="multipart/form-data">
   <input type="hidden" name="form-name" value="intercambio-ofrecer"><input type="hidden" name="subject" value="[WEB ANPA] De man en man - Nova oferta">
   <p class="hp-field" aria-hidden="true"><label>Deixar baleiro<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -82,18 +82,18 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <label>Estado <select name="condicion" required><option value="">Escolle o estado</option><option value="Moi bo estado">Moi bo estado</option><option value="Bo estado">Bo estado</option><option value="Sinais de uso">Sinais de uso (funcional e seguro)</option></select></label>
   <label>Descrición <textarea name="descripcion" required maxlength="750" placeholder="Talle ou idade, características e calquera detalle útil. Non incluír datos persoais."></textarea></label>
   <label>Fotografía (recomendada) <input name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
-  <p class="form-hint">Unha foto do obxecto, sen persoas nin datos identificativos. Se é grande, intentaremos reducila antes do envío. Máximo 6 MB tras a redución.</p>
-  <label>Como prefires facer a entrega? <select name="modalidade" required><option value="directa">Entrega directa entre familias</option><option value="local">Solicitar punto de recollida no local</option><option value="ambas">Calquera das dúas</option></select></label><p class="form-hint">O local só se utiliza con espazo e horario confirmados pola ANPA.</p>
+  <p class="form-hint">Unha foto do obxecto, sen persoas, nomes nin datos identificativos. Comprimirase antes de publicarse automaticamente.</p>
+  <label class="check" id="photoConsent" hidden><input name="foto_publica" type="checkbox" value="si"><span>Autorizo publicar a fotografía do artigo e confirmo que non contén persoas nin datos identificativos.</span></label><label>Como prefires facer a entrega? <select name="modalidade" required><option value="directa">Entrega directa entre familias</option></select></label><p class="form-hint">O local só se utiliza con espazo e horario confirmados pola ANPA.</p>
   <label>Correo electrónico de contacto <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="correo@exemplo.gal"></label>
   <input type="hidden" name="referencia" value="">
   <label class="check"><input name="informacion_privacidade" type="checkbox" required value="si"><span>Lin a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">información de privacidade</a> e solicito á ANPA que xestione esta oferta e me contacte para coordinar a entrega.</span></label>
-  <button class="btn primary" type="submit">Enviar oferta gratuíta ↗</button><p class="form-status" role="status" aria-live="polite"></p>
+  <button class="btn primary" type="submit" disabled>Publicar oferta gratuíta ↗</button><p class="form-status" role="status" aria-live="polite"></p>
  </form>
 </div></dialog>
 <dialog id="modalInterese" aria-labelledby="interestTitle"><div class="dialog-inner">
  <div class="dialog-top"><h2 id="interestTitle">Interésame este artigo</h2><button class="dialog-close" type="button" data-close="modalInterese" aria-label="Pechar">×</button></div>
- <p class="dialog-intro">Artigo: <strong id="artigoEscollido"></strong>. É completamente gratuíto. A ANPA recibirá a túa solicitude e axudará a contactar coa familia que o ofrece.</p>
- <p class="form-hint" id="exampleInterestNotice" hidden>Esta ficha é ficticia. Se envías a solicitude, a ANPA recibiraa como proba; non hai ningunha familia que ofreza este artigo.</p>
+ <p class="dialog-intro">Artigo: <strong id="artigoEscollido"></strong>. É completamente gratuíto. Ao enviar a solicitude, se segue dispoñible, reservarase automaticamente. A familia que o ofrece recibirá o teu correo autorizado.</p>
+ <p class="form-hint" id="exampleInterestNotice" hidden>Esta ficha é ficticia. Non hai ningunha familia que ofreza este artigo; non se enviará ningunha solicitude real.</p>
  <form name="intercambio-interese" method="POST" action="/__forms.html">
   <input type="hidden" name="form-name" value="intercambio-interese"><input type="hidden" name="subject" value="[WEB ANPA] De man en man - Interese nun artigo">
   <input type="hidden" name="artigo" value=""><input type="hidden" name="identificador" value="">
@@ -102,7 +102,7 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <label>Correo electrónico de contacto <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="correo@exemplo.gal"></label>
   <input type="hidden" name="referencia" value=""><label class="check" id="shareContact"><input name="consentimento_contacto" type="checkbox" value="si" required><span>Autorizo que a ANPA facilite o meu correo electrónico á familia que ofrece este artigo, exclusivamente para acordar a entrega.</span></label>
   <label class="check"><input name="informacion_privacidade" type="checkbox" required value="si"><span>Lin a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">información de privacidade</a> e solicito á ANPA que xestione o meu interese neste artigo.</span></label>
-  <button class="btn primary" type="submit">Solicitar artigo gratuíto ↗</button><p class="form-status" role="status" aria-live="polite"></p>
+  <button class="btn primary" type="submit" disabled>Reservar artigo gratuíto ↗</button><p class="form-status" role="status" aria-live="polite"></p>
  </form>
 </div></dialog>
 <script>
@@ -135,7 +135,7 @@ function render(){
  const real=list.filter(x=>!x.exemplo).length,demo=list.length-real;$('#contador').textContent=(real===1?'1 artigo real':real+' artigos reais')+(demo?' · '+demo+(demo===1?' exemplo':' exemplos'):'')+(feedUnavailable?' · Catálogo real temporalmente non dispoñible':'');
  const frag=document.createDocumentFragment();
  for(const x of list){
-  const card=element('article','card');const media=element('div','card-image');const demoPhoto=x.exemplo===true&&Object.hasOwn(demoPhotos,x.id)?demoPhotos[x.id]:null;const photo=photoPath(x.imaxe)||demoPhoto?.url;
+  const card=element('article','card');const media=element('div','card-image');const demoPhoto=x.exemplo===true&&Object.hasOwn(demoPhotos,x.id)?demoPhotos[x.id]:null;const publicPhoto=typeof x.imaxe_publica==="string"&&x.imaxe_publica.length<=40023&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(x.imaxe_publica)?x.imaxe_publica:"";const photo=publicPhoto||photoPath(x.imaxe)||demoPhoto?.url;
   const placeholder=()=>{const flag=media.querySelector('.card-flag');media.replaceChildren();const block=element('div','fallback');const logo=document.createElement('img');logo.src='/assets/rama.webp';logo.alt='';block.append(logo,element('span','','Sen fotografía'));media.append(block);if(flag)media.append(flag)};
   if(photo){const img=document.createElement('img');img.referrerPolicy='no-referrer';img.loading='lazy';img.decoding='async';img.src=photo;img.alt=x.imaxe_alt||'Fotografía do artigo: '+x.titulo;img.onerror=placeholder;media.append(img)}else placeholder();
   const flag=element('span','card-flag'+(x.exemplo?' demo':x.estado==='reservado'?' reservado':''),x.exemplo?'EXEMPLO FICTICIO':x.estado==='reservado'?'RESERVADO':'GRATUÍTO');
@@ -150,7 +150,7 @@ function render(){
    demoInterest=x.exemplo===true;interest.querySelector('form').reset();interest.querySelector('[role="status"]').textContent='';interest.querySelector('[name="subject"]').value=demoInterest?'[WEB ANPA] De man en man - Interese nun exemplo ficticio':'[WEB ANPA] De man en man - Interese nun artigo';$('#exampleInterestNotice').hidden=!demoInterest;interest.querySelector('[name="artigo"]').value=x.titulo;interest.querySelector('[name="identificador"]').value=x.id||'';
    interest.querySelector('[name="referencia"]').value=x.referencia||'';const mode=Object.hasOwn(deliveryNames,x.modalidade)?x.modalidade:'directa';for(const opt of modeSelect.options){opt.disabled=mode!=='ambas'&&opt.value!==mode;opt.hidden=opt.disabled}modeSelect.value=mode==='local'?'local':'directa';shareCheck.checked=false;syncMode();
    $('#artigoEscollido').textContent=x.titulo;interest.showModal()
-  });bottom.append(button)}body.append(bottom);card.append(body);frag.append(card);
+  });bottom.append(button)}body.append(bottom);if(!x.exemplo){const report=element('a','demo-photo-credit','Comunicar unha incidencia');report.href='mailto:anpa.o.castineiro@gmail.com?subject='+encodeURIComponent('De man en man · Incidencia '+x.id);body.append(report)}card.append(body);frag.append(card);
  }
  if(!list.length){showEmpty(articles.length?'Non atopamos artigos para esa busca.':'Aínda non hai artigos publicados.');return}
  $('#listado').replaceChildren(frag);
@@ -160,46 +160,57 @@ $('#buscar').addEventListener('input',render);$('#orden').addEventListener('chan
 const liveFeed='https://script.google.com/macros/s/AKfycbylC-3d-If5qjY1lI3tu0Meh8jFkTlhbOwPxBfj491TdEn42nUbX4JTpCFTsouI-hCQ1A/exec?feed=1';
 async function readFeed(url){const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Non dispoñible');return response.json()}
 let feedUnavailable=false;
-async function loadArticles(){const demo=await readFeed('/content/intercambio.json');const examples=Array.isArray(demo.items)?demo.items.filter(x=>x.exemplo===true):[];try{const current=await readFeed(liveFeed);if(!Array.isArray(current.items))throw Error('Formato incorrecto');return {items:[...examples,...current.items.filter(x=>x.exemplo!==true)]}}catch(e){feedUnavailable=true;console.warn('Catálogo real temporalmente non dispoñible',e);return {items:examples}}}
-loadArticles().then(data=>{
+async function loadArticles(){feedUnavailable=false;const demo=await readFeed('/content/intercambio.json');const examples=Array.isArray(demo.items)?demo.items.filter(x=>x.exemplo===true):[];try{const current=await readFeed(liveFeed);if(!Array.isArray(current.items))throw Error('Formato incorrecto');return {items:[...examples,...current.items.filter(x=>x.exemplo!==true)]}}catch(e){feedUnavailable=true;console.warn('Catálogo real temporalmente non dispoñible',e);return {items:examples}}}
+function refreshArticles(){return loadArticles().then(data=>{
  articles=(Array.isArray(data.items)?data.items:[]).filter(x=>x&&x.publicado===true&&['dispoñible','reservado'].includes(x.estado)&&names[x.categoria]&&typeof x.titulo==='string');
  render();
-}).catch(e=>{console.warn('Erro ao cargar intercambio',e);$('#contador').textContent='Non dispoñible';showEmpty('Non foi posible cargar o banco de intercambio.')});
+}).catch(e=>{console.warn('Erro ao cargar intercambio',e);$('#contador').textContent='Non dispoñible';showEmpty('Non foi posible cargar o banco de intercambio.')});}
+refreshArticles();
 function loadImage(file){
  return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Imaxe non compatible'))};img.src=u})
 }
+
+const directApi=liveFeed.split('?')[0];
+async function sendDirect(data){
+ const response=await fetch(directApi,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer'});
+ if(!response.ok)throw Error('response');
+ const result=await response.json();if(typeof result.ok!=='boolean')throw Error('response');return result;
+}
 async function reducedPhoto(file){
- if(!file||!file.type.startsWith('image/'))return file;
- try{
-  const img=await loadImage(file),scale=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));
-  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
-  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-  const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.70));
-  if(blob)return new File([blob],'fotografia-artigo.jpg',{type:'image/jpeg'});
- }catch(e){console.warn('Non foi posible reducir a fotografía',e)}
- throw new Error('imaxe-non-compatible');
+ const img=await loadImage(file),canvas=document.createElement('canvas');
+ for(const size of [600,480,360,240]){
+  const scale=Math.min(1,size/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  for(const quality of [.72,.58,.42]){const data=canvas.toDataURL('image/jpeg',quality).split(',')[1];if(data&&data.length<=40000)return data}
+ }
+ throw Error('photo');
 }
+const photoInput=offer.querySelector('[name="foto"]'),photoConsent=$('#photoConsent'),photoCheck=photoConsent.querySelector('input');
+function syncPhoto(){const present=photoInput.files.length>0;photoConsent.hidden=!present;photoConsent.style.display=present?'':'none';photoCheck.required=present;photoCheck.disabled=!present;if(!present)photoCheck.checked=false}
+photoInput.addEventListener('change',syncPhoto);syncPhoto();
 async function sendForm(form){
- const status=form.querySelector('[role="status"]'),submit=form.querySelector('[type="submit"]');
- if(!form.reportValidity())return;
- status.textContent='Enviando solicitude…';submit.disabled=true;
+ const status=form.querySelector('[role="status"]'),submit=form.querySelector('[type="submit"]');if(!form.reportValidity())return;
+ const isOffer=form.name==='intercambio-ofrecer';if(!isOffer&&demoInterest){status.textContent='Exemplo ficticio: non se enviou unha solicitude real.';return}
+ status.textContent='Enviando…';submit.disabled=true;
  try{
-  if(form.name==='intercambio-ofrecer'&&!form.elements.referencia.value)form.elements.referencia.value='DEM-'+crypto.randomUUID();
-  const data=new FormData(form);
-  if(form.name==='intercambio-ofrecer'){
-   const f=form.elements.namedItem('foto').files[0];
-   if(f){const reduced=await reducedPhoto(f);if(reduced.size>6*1024*1024)throw new Error('imaxe-demasiado-grande');data.set('foto',reduced,reduced.name)}
-  }
-  const body=form.name==='intercambio-ofrecer'?data:new URLSearchParams(data);const response=await fetch('/__forms.html',{method:'POST',body});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const action=form.name==='intercambio-ofrecer'?'Oferta recibida. A ANPA revisaraa e contactarache se precisa algo. Non se publicará ata que a validemos.':demoInterest?'Solicitude de exemplo recibida. Non se reservará ningún artigo real.':'Solicitude recibida. A ANPA contactará contigo para coordinar o intercambio.';
-  form.reset();status.textContent=action;
- }catch(error){
-  status.textContent=error.message==='imaxe-non-compatible'?'Non foi posible preparar a foto. Proba cun JPG, PNG ou WebP, ou envía a oferta sen foto.':error.message==='imaxe-demasiado-grande'?'A fotografía é demasiado grande. Proba cunha imaxe máis pequena (máximo 6 MB).':'Non se puido enviar a solicitude. Proba máis tarde ou escribe á ANPA.';
-  console.warn('Erro ao enviar intercambio',error);
- }finally{submit.disabled=false}
+  const capability=await readFeed(directApi+'?capabilities=1');if(capability.direct!==true)throw Error('inactive');
+  const data=new FormData(form);const fields={tipo:isOffer?'oferta':'interese',request_id:form.dataset.requestId||(form.dataset.requestId=crypto.randomUUID()),email:data.get('email'),modalidade:data.get('modalidade'),privacidade:data.get('informacion_privacidade'),bot_field:data.get('bot-field')||''};
+  if(isOffer){Object.assign(fields,{titulo:data.get('titulo'),categoria:data.get('categoria'),condicion:data.get('condicion'),descripcion:data.get('descripcion'),foto_publica:data.get('foto_publica')||''});if(photoInput.files[0]){try{fields.foto=await reducedPhoto(photoInput.files[0])}catch(e){throw Error('photo')}}}
+  else Object.assign(fields,{identificador:data.get('identificador'),consentimento_contacto:data.get('consentimento_contacto')||''});
+  const result=await sendDirect(fields);status.textContent=result.message||'Resultado non dispoñible';
+  if(result.ok){delete form.dataset.requestId;form.reset();syncPhoto();await refreshArticles();}else await refreshArticles();
+ }catch(e){status.textContent=e.message==='inactive'?'A publicación e reserva directa aínda non están activas.':e.message==='photo'?'Non foi posible comprimir a fotografía. Proba outra imaxe.':'Non se puido confirmar o resultado. Revisa o taboleiro antes de repetir o envío.';}
+ finally{submit.disabled=false}
 }
-for(const form of [document.forms['intercambio-ofrecer'],document.forms['intercambio-interese']])form.addEventListener('submit',e=>{e.preventDefault();sendForm(form)});
+for(const form of [document.forms['intercambio-ofrecer'],document.forms['intercambio-interese']]){form.querySelector('[type="submit"]').disabled=false;form.addEventListener('submit',e=>{e.preventDefault();sendForm(form)})}
+function openManagement(){
+ const token=location.hash.match(/^#xestion=([a-f0-9]{64})$/)?.[1];if(!token)return;
+ history.replaceState(null,'',location.pathname+location.search);
+ const d=element('dialog',''),inner=element('div','dialog-inner');inner.append(element('h2','','Xestionar o intercambio'),element('p','','Selecciona a acción que queres realizar. Só se pode aplicar unha acción válida por ligazón.'));const status=element('p','form-status','');status.setAttribute('role','status');
+ const buttons=element('div','hero-actions');for(const [action,label] of [['entregada','Confirmar entrega'],['cancelar','Cancelar reserva'],['retirar','Retirar oferta']]){const b=element('button','btn primary',label);b.type='button';b.addEventListener('click',async()=>{if(!confirm('Queres realizar esta acción?'))return;for(const x of buttons.children)x.disabled=true;status.textContent='Comprobando…';try{const result=await sendDirect({tipo:'xestion',token,accion:action});status.textContent=result.message;if(result.ok)await refreshArticles();else for(const x of buttons.children)x.disabled=false}catch(e){status.textContent='Non se puido confirmar o resultado.';for(const x of buttons.children)x.disabled=false}});buttons.append(b)}
+ const close=element('button','btn secondary','Pechar');close.type='button';close.addEventListener('click',()=>d.close());inner.append(buttons,status,close);d.append(inner);document.body.append(d);d.showModal();
+}
+openManagement();window.addEventListener('hashchange',openManagement);
+
 })();
 </script>
 </body></html>
