@@ -52,7 +52,7 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <button type="button" class="filter" data-category="xoguetes" aria-pressed="false">Xoguetes</button>
   <button type="button" class="filter" data-category="outros" aria-pressed="false">Outros</button>
  </div>
- <p id="demoNotice" class="demo-note" hidden>As fichas marcadas como «Exemplo» son ficticias. Podes probar as modalidades sen enviar datos nin facer reservas reais.</p><button type="button" class="btn secondary" id="demoOffer" hidden>Probar unha oferta ↗</button><div class="sort-row"><span class="kicker" id="contador" role="status">Consultando artigos…</span><label>Ordenar por: <select id="orden" aria-label="Ordenar artigos"><option value="recentes">Máis recentes</option><option value="antigos">Máis antigos</option><option value="titulo">Nome (A–Z)</option></select></label></div>
+ <div class="sort-row"><span class="kicker" id="contador" role="status">Consultando artigos…</span><label>Ordenar por: <select id="orden" aria-label="Ordenar artigos"><option value="recentes">Máis recentes</option><option value="antigos">Máis antigos</option><option value="titulo">Nome (A–Z)</option></select></label></div>
  <div id="listado" class="cards" aria-live="polite"><div class="empty"><h3>Cargando o banco de intercambio…</h3></div></div>
 </div></section>
 <section class="container" aria-labelledby="modalidadesTitle"><div class="how"><h2 id="modalidadesTitle">Tres maneiras de compartir</h2><div class="exchange-modes">
@@ -93,6 +93,7 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
 <dialog id="modalInterese" aria-labelledby="interestTitle"><div class="dialog-inner">
  <div class="dialog-top"><h2 id="interestTitle">Interésame este artigo</h2><button class="dialog-close" type="button" data-close="modalInterese" aria-label="Pechar">×</button></div>
  <p class="dialog-intro">Artigo: <strong id="artigoEscollido"></strong>. É completamente gratuíto. A ANPA recibirá a túa solicitude e axudará a contactar coa familia que o ofrece.</p>
+ <p class="form-hint" id="exampleInterestNotice" hidden>Esta ficha é ficticia. Se envías a solicitude, a ANPA recibiraa como proba; non hai ningunha familia que ofreza este artigo.</p>
  <form name="intercambio-interese" method="POST" action="/__forms.html">
   <input type="hidden" name="form-name" value="intercambio-interese"><input type="hidden" name="subject" value="[WEB ANPA] De man en man - Interese nun artigo">
   <input type="hidden" name="artigo" value=""><input type="hidden" name="identificador" value="">
@@ -104,18 +105,17 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <button class="btn primary" type="submit">Solicitar artigo gratuíto ↗</button><p class="form-status" role="status" aria-live="polite"></p>
  </form>
 </div></dialog>
-<dialog id="modalDemo" aria-labelledby="demoTitle"><div class="dialog-inner"><div class="dialog-top"><h2 id="demoTitle">Proba De man en man</h2><button class="dialog-close" type="button" data-close="modalDemo" aria-label="Pechar">×</button></div><p><strong>Modo de demostración.</strong> Non se envían correos nin se gardan datos.</p><p id="demoItem"></p><form id="demoForm" method="dialog"><label>Modalidade <select id="demoMode"><option value="directa">Entrega directa entre familias</option><option value="local">Solicitar recollida no local</option><option value="ambas">Calquera das dúas</option></select></label><p class="form-hint" id="demoHint"></p><label>Correo ficticio <input type="email" value="familia@example.com" readonly></label><label class="check" id="demoConsentLabel"><input type="checkbox" id="demoConsent"><span>Simulo que autorizo compartir o correo de contacto.</span></label><label class="check"><input type="checkbox" required><span>Comprendo que é unha proba ficticia.</span></label><button class="btn primary" type="submit">Simular ↗</button><p role="status" id="demoResult" aria-live="polite"></p></form></div></dialog>
 <script>
 (()=>{'use strict';
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const menu=$('#mainNavigation'), menuBtn=$('#menuButton');
 menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
 $$('.nav a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
-const offer=$('#modalOfrecer'),interest=$('#modalInterese'),demoDialog=$('#modalDemo');
+const offer=$('#modalOfrecer'),interest=$('#modalInterese');let demoInterest=false;
 $('#openOffer').addEventListener('click',()=>offer.showModal());
 $('#focusSearch').addEventListener('click',()=>{$('#artigos').scrollIntoView({behavior:'smooth'});$('#buscar').focus({preventScroll:true})});
 $$('[data-close]').forEach(x=>x.addEventListener('click',()=>$('#'+x.dataset.close).close()));
-for(const d of [offer,interest,demoDialog])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+for(const d of [offer,interest])d.addEventListener('click',e=>{if(e.target===d)d.close()});
 const names={libros:'Libros',material:'Material escolar',roupa:'Roupa',crianza:'Crianza',xoguetes:'Xoguetes',outros:'Outros'};
 let articles=[],category='todos';
 const demoPhotos={"exemplo-contos":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Children%27s_literature.jpg/960px-Children%27s_literature.jpg","name":"Shambhavi Karapurkar","src":"https://commons.wikimedia.org/wiki/File:Children%27s_literature.jpg","license":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0/"},"exemplo-mochila":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/School_bag_backpack.jpg/500px-School_bag_backpack.jpg","name":"Gamingforfun365","src":"https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg","license":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0/"},"exemplo-abrigo":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Early_Gore-Tex_hooded_rain_jacket.jpg/500px-Early_Gore-Tex_hooded_rain_jacket.jpg","name":"Joe Mabel","src":"https://commons.wikimedia.org/wiki/File:Early_Gore-Tex_hooded_rain_jacket.jpg","license":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0/"},"exemplo-puzzle":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Puzzle_%28Unsplash%29.jpg/960px-Puzzle_%28Unsplash%29.jpg","name":"Hans-Peter Gauster","src":"https://commons.wikimedia.org/wiki/File:Puzzle_(Unsplash).jpg","license":"CC0 1.0","lic":"https://creativecommons.org/publicdomain/zero/1.0/"}};
@@ -126,14 +126,13 @@ function syncMode(){const direct=modeSelect.value==='directa';shareContact.hidde
 modeSelect.addEventListener('change',syncMode);
 function photoPath(v){return typeof v==='string' && /^\/assets\/uploads\/[^?#"'<>\\]+\.(jpe?g|png|webp)$/i.test(v)?v:''}
 function element(tag,klass,value){const e=document.createElement(tag);if(klass)e.className=klass;if(value!==undefined)e.textContent=value;return e}
-let demoOffering=false;const demoForm=$('#demoForm'),demoMode=$('#demoMode'),demoConsent=$('#demoConsent');function updateDemo(){const direct=!demoOffering&&demoMode.value==='directa';$('#demoConsentLabel').hidden=!direct;$('#demoConsentLabel').style.display=direct?'':'none';demoConsent.disabled=!direct;demoConsent.required=direct;if(!direct)demoConsent.checked=false;$('#demoHint').textContent=demoMode.value==='local'?'Agarda a confirmación de espazo e horario.':demoMode.value==='ambas'?'A outra familia poderá escoller a modalidade.':'As familias acordan a entrega.';$('#demoResult').textContent=''}function openDemo(item){demoOffering=!item;demoForm.reset();$('#demoTitle').textContent=item?'Probar unha solicitude':'Probar unha oferta';$('#demoItem').textContent=item?item.titulo+(item.estado==='reservado'?' · reservado (só simulación)':''):'Oferta ficticia: lote de contos';demoMode.options[2].disabled=!demoOffering;demoMode.options[2].hidden=!demoOffering;demoMode.value=demoOffering?'ambas':item.modalidade==='local'?'local':'directa';updateDemo();demoDialog.showModal()}demoMode.addEventListener('change',updateDemo);$('#demoOffer').addEventListener('click',()=>openDemo(null));demoForm.addEventListener('submit',e=>{e.preventDefault();$('#demoResult').textContent='Proba completada. '+(demoOffering?'A oferta real quedaría pendente de moderación.':demoMode.value==='local'?'A solicitude real quedaría pendente de confirmación do local.':'Nunha solicitude real, o contacto compartiríase tras verificar o correo e o consentimento.')+' Non se enviou nada nin se reservou ningún artigo.'});
 function showEmpty(msg){const div=element('div','empty');div.append(element('h3','',msg),element('p','','Podes ofrecer un artigo gratuíto ou volver consultar o taboleiro cando haxa novas publicacións.'));const btn=element('button','btn primary','Quero ofrecer algo ↗');btn.type='button';btn.addEventListener('click',()=>offer.showModal());div.append(btn);$('#listado').replaceChildren(div)}
 function render(){
  let list=articles.filter(x=>(category==='todos'||x.categoria===category));
  const q=$('#buscar').value.trim().toLocaleLowerCase('gl');
  if(q)list=list.filter(x=>[x.titulo,x.descripcion,x.condicion].some(t=>String(t||'').toLocaleLowerCase('gl').includes(q)));
  const order=$('#orden').value;list.sort((a,b)=>order==='titulo'?String(a.titulo).localeCompare(String(b.titulo),'gl'):order==='antigos'?String(a.data||'').localeCompare(String(b.data||'')):String(b.data||'').localeCompare(String(a.data||'')));
- const real=list.filter(x=>!x.exemplo).length,demo=list.length-real;$('#demoNotice').hidden=!articles.some(x=>x.exemplo);$('#demoOffer').hidden=$('#demoNotice').hidden;$('#contador').textContent=(real===1?'1 artigo real':real+' artigos reais')+(demo?' · '+demo+(demo===1?' exemplo':' exemplos'):'');
+ const real=list.filter(x=>!x.exemplo).length,demo=list.length-real;$('#contador').textContent=(real===1?'1 artigo real':real+' artigos reais')+(demo?' · '+demo+(demo===1?' exemplo':' exemplos'):'');
  const frag=document.createDocumentFragment();
  for(const x of list){
   const card=element('article','card');const media=element('div','card-image');const demoPhoto=x.exemplo===true&&Object.hasOwn(demoPhotos,x.id)?demoPhotos[x.id]:null;const photo=photoPath(x.imaxe)||demoPhoto?.url;
@@ -146,10 +145,9 @@ function render(){
   if(demoPhoto){const credit=element('small','demo-photo-credit','Foto orientativa: ');const source=element('a','',demoPhoto.name);source.href=demoPhoto.src;source.rel='noopener noreferrer';source.target='_blank';const license=element('a','',demoPhoto.license);license.href=demoPhoto.lic;license.rel='noopener noreferrer';license.target='_blank';credit.append(source,document.createTextNode(' · '),license);body.append(credit)}
   body.append(element('span','delivery-tag',deliveryNames[x.modalidade]||deliveryNames.directa));
   const bottom=element('div','card-bottom');bottom.append(element('span','condition',x.condicion||'Para compartir'));
-  if(x.exemplo){if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado · exemplo'));const trial=element('button','btn primary','Probar ↗');trial.type='button';trial.addEventListener('click',()=>openDemo(x));bottom.append(trial)}
-  else if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado'));
+  if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado'));
   else{const button=element('button','btn primary','Interésame ↗');button.type='button';button.addEventListener('click',()=>{
-   interest.querySelector('[name="artigo"]').value=x.titulo;interest.querySelector('[name="identificador"]').value=x.id||'';
+   demoInterest=x.exemplo===true;interest.querySelector('form').reset();interest.querySelector('[role="status"]').textContent='';interest.querySelector('[name="subject"]').value=demoInterest?'[WEB ANPA] De man en man - Interese nun exemplo ficticio':'[WEB ANPA] De man en man - Interese nun artigo';$('#exampleInterestNotice').hidden=!demoInterest;interest.querySelector('[name="artigo"]').value=x.titulo;interest.querySelector('[name="identificador"]').value=x.id||'';
    interest.querySelector('[name="referencia"]').value=x.referencia||'';const mode=Object.hasOwn(deliveryNames,x.modalidade)?x.modalidade:'directa';for(const opt of modeSelect.options){opt.disabled=mode!=='ambas'&&opt.value!==mode;opt.hidden=opt.disabled}modeSelect.value=mode==='local'?'local':'directa';shareCheck.checked=false;syncMode();
    $('#artigoEscollido').textContent=x.titulo;interest.showModal()
   });bottom.append(button)}body.append(bottom);card.append(body);frag.append(card);
@@ -193,7 +191,7 @@ async function sendForm(form){
   }
   const body=form.name==='intercambio-ofrecer'?data:new URLSearchParams(data);const response=await fetch('/__forms.html',{method:'POST',body});
   if(!response.ok)throw new Error('HTTP '+response.status);
-  const action=form.name==='intercambio-ofrecer'?'Oferta recibida. A ANPA revisaraa e contactarache se precisa algo. Non se publicará ata que a validemos.':'Solicitude recibida. A ANPA contactará contigo para coordinar o intercambio.';
+  const action=form.name==='intercambio-ofrecer'?'Oferta recibida. A ANPA revisaraa e contactarache se precisa algo. Non se publicará ata que a validemos.':demoInterest?'Solicitude de exemplo recibida. Non se reservará ningún artigo real.':'Solicitude recibida. A ANPA contactará contigo para coordinar o intercambio.';
   form.reset();status.textContent=action;
  }catch(error){
   status.textContent=error.message==='imaxe-non-compatible'?'Non foi posible preparar a foto. Proba cun JPG, PNG ou WebP, ou envía a oferta sen foto.':error.message==='imaxe-demasiado-grande'?'A fotografía é demasiado grande. Proba cunha imaxe máis pequena (máximo 6 MB).':'Non se puido enviar a solicitude. Proba máis tarde ou escribe á ANPA.';
