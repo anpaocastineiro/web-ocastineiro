@@ -25,6 +25,8 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
 @media(min-width:861px) and (max-width:1180px){.menu-button{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:14px 20px;border-bottom:2px solid var(--green);flex-direction:column;align-items:stretch;box-shadow:0 8px 18px #103d3230}.nav.open{display:flex}.nav a{padding:10px 5px}}
 @media(max-width:640px){.container{width:calc(100% - 28px)}.brand img{height:53px;width:53px}.brand-name{font-size:24px}.brand small{font-size:8px}.header-wrap{min-height:72px}.hero{padding:34px 0 20px}.hero h1{font-size:clamp(47px,12.5vw,70px)}.hero p{font-size:16px}.hero-actions{width:100%}.hero-actions .btn{flex:1 1 160px}.cards{grid-template-columns:1fr}.card-image{height:235px}.filter-head{align-items:stretch}.search,.search input{width:100%}.steps{grid-template-columns:1fr}.how{margin-bottom:38px;padding:19px}.filter{padding:10px 9px}.dialog-inner{padding:17px}}
 .delivery-tag{display:block;color:var(--green);font-size:13px;font-weight:700;margin:7px 0}.exchange-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.exchange-mode{border:1px solid #b9c9bd;padding:17px;border-radius:12px;background:var(--paper)}.exchange-mode h3{margin:0 0 7px;font-size:19px;color:var(--green)}.exchange-mode p{margin:0;font-size:14px}.demo-note{border:1px dashed #b9c9bd;padding:12px;margin:12px 0;color:var(--green);font-size:14px}.card-flag.demo{background:#e8d5a5;color:#103d32}@media(max-width:640px){.exchange-modes{grid-template-columns:1fr}}
+
+.demo-photo-credit{font-size:11px;color:#51665C;line-height:1.4}.demo-photo-credit a{text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -50,7 +52,7 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <button type="button" class="filter" data-category="xoguetes" aria-pressed="false">Xoguetes</button>
   <button type="button" class="filter" data-category="outros" aria-pressed="false">Outros</button>
  </div>
- <p id="demoNotice" class="demo-note" hidden>As fichas marcadas como «Exemplo» son ficticias e non se poden solicitar.</p><div class="sort-row"><span class="kicker" id="contador" role="status">Consultando artigos…</span><label>Ordenar por: <select id="orden" aria-label="Ordenar artigos"><option value="recentes">Máis recentes</option><option value="antigos">Máis antigos</option><option value="titulo">Nome (A–Z)</option></select></label></div>
+ <p id="demoNotice" class="demo-note" hidden>As fichas marcadas como «Exemplo» son ficticias. Podes probar as modalidades sen enviar datos nin facer reservas reais.</p><button type="button" class="btn secondary" id="demoOffer" hidden>Probar unha oferta ↗</button><div class="sort-row"><span class="kicker" id="contador" role="status">Consultando artigos…</span><label>Ordenar por: <select id="orden" aria-label="Ordenar artigos"><option value="recentes">Máis recentes</option><option value="antigos">Máis antigos</option><option value="titulo">Nome (A–Z)</option></select></label></div>
  <div id="listado" class="cards" aria-live="polite"><div class="empty"><h3>Cargando o banco de intercambio…</h3></div></div>
 </div></section>
 <section class="container" aria-labelledby="modalidadesTitle"><div class="how"><h2 id="modalidadesTitle">Tres maneiras de compartir</h2><div class="exchange-modes">
@@ -102,44 +104,49 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
   <button class="btn primary" type="submit">Solicitar artigo gratuíto ↗</button><p class="form-status" role="status" aria-live="polite"></p>
  </form>
 </div></dialog>
+<dialog id="modalDemo" aria-labelledby="demoTitle"><div class="dialog-inner"><div class="dialog-top"><h2 id="demoTitle">Proba De man en man</h2><button class="dialog-close" type="button" data-close="modalDemo" aria-label="Pechar">×</button></div><p><strong>Modo de demostración.</strong> Non se envían correos nin se gardan datos.</p><p id="demoItem"></p><form id="demoForm" method="dialog"><label>Modalidade <select id="demoMode"><option value="directa">Entrega directa entre familias</option><option value="local">Solicitar recollida no local</option><option value="ambas">Calquera das dúas</option></select></label><p class="form-hint" id="demoHint"></p><label>Correo ficticio <input type="email" value="familia@example.com" readonly></label><label class="check" id="demoConsentLabel"><input type="checkbox" id="demoConsent"><span>Simulo que autorizo compartir o correo de contacto.</span></label><label class="check"><input type="checkbox" required><span>Comprendo que é unha proba ficticia.</span></label><button class="btn primary" type="submit">Simular ↗</button><p role="status" id="demoResult" aria-live="polite"></p></form></div></dialog>
 <script>
 (()=>{'use strict';
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const menu=$('#mainNavigation'), menuBtn=$('#menuButton');
 menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
 $$('.nav a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
-const offer=$('#modalOfrecer'),interest=$('#modalInterese');
+const offer=$('#modalOfrecer'),interest=$('#modalInterese'),demoDialog=$('#modalDemo');
 $('#openOffer').addEventListener('click',()=>offer.showModal());
 $('#focusSearch').addEventListener('click',()=>{$('#artigos').scrollIntoView({behavior:'smooth'});$('#buscar').focus({preventScroll:true})});
 $$('[data-close]').forEach(x=>x.addEventListener('click',()=>$('#'+x.dataset.close).close()));
-for(const d of [offer,interest])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+for(const d of [offer,interest,demoDialog])d.addEventListener('click',e=>{if(e.target===d)d.close()});
 const names={libros:'Libros',material:'Material escolar',roupa:'Roupa',crianza:'Crianza',xoguetes:'Xoguetes',outros:'Outros'};
 let articles=[],category='todos';
+const demoPhotos={"exemplo-contos":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Children%27s_literature.jpg/960px-Children%27s_literature.jpg","name":"Shambhavi Karapurkar","src":"https://commons.wikimedia.org/wiki/File:Children%27s_literature.jpg","license":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0/"},"exemplo-mochila":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/School_bag_backpack.jpg/500px-School_bag_backpack.jpg","name":"Gamingforfun365","src":"https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg","license":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0/"},"exemplo-abrigo":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Early_Gore-Tex_hooded_rain_jacket.jpg/500px-Early_Gore-Tex_hooded_rain_jacket.jpg","name":"Joe Mabel","src":"https://commons.wikimedia.org/wiki/File:Early_Gore-Tex_hooded_rain_jacket.jpg","license":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0/"},"exemplo-puzzle":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Puzzle_%28Unsplash%29.jpg/960px-Puzzle_%28Unsplash%29.jpg","name":"Hans-Peter Gauster","src":"https://commons.wikimedia.org/wiki/File:Puzzle_(Unsplash).jpg","license":"CC0 1.0","lic":"https://creativecommons.org/publicdomain/zero/1.0/"}};
+
 const deliveryNames={directa:'Entrega directa',local:'Punto de recollida (previa confirmación)',ambas:'Entrega directa ou punto de recollida'};
 const modeSelect=$('#interestMode'),shareContact=$('#shareContact'),shareCheck=shareContact.querySelector('input');
 function syncMode(){const direct=modeSelect.value==='directa';shareContact.hidden=!direct;shareContact.style.display=direct?'':'none';shareCheck.required=direct;shareCheck.disabled=!direct;if(!direct)shareCheck.checked=false;$('#localInterestNote').hidden=direct}
 modeSelect.addEventListener('change',syncMode);
 function photoPath(v){return typeof v==='string' && /^\/assets\/uploads\/[^?#"'<>\\]+\.(jpe?g|png|webp)$/i.test(v)?v:''}
 function element(tag,klass,value){const e=document.createElement(tag);if(klass)e.className=klass;if(value!==undefined)e.textContent=value;return e}
+let demoOffering=false;const demoForm=$('#demoForm'),demoMode=$('#demoMode'),demoConsent=$('#demoConsent');function updateDemo(){const direct=!demoOffering&&demoMode.value==='directa';$('#demoConsentLabel').hidden=!direct;$('#demoConsentLabel').style.display=direct?'':'none';demoConsent.disabled=!direct;demoConsent.required=direct;if(!direct)demoConsent.checked=false;$('#demoHint').textContent=demoMode.value==='local'?'Agarda a confirmación de espazo e horario.':demoMode.value==='ambas'?'A outra familia poderá escoller a modalidade.':'As familias acordan a entrega.';$('#demoResult').textContent=''}function openDemo(item){demoOffering=!item;demoForm.reset();$('#demoTitle').textContent=item?'Probar unha solicitude':'Probar unha oferta';$('#demoItem').textContent=item?item.titulo+(item.estado==='reservado'?' · reservado (só simulación)':''):'Oferta ficticia: lote de contos';demoMode.options[2].disabled=!demoOffering;demoMode.options[2].hidden=!demoOffering;demoMode.value=demoOffering?'ambas':item.modalidade==='local'?'local':'directa';updateDemo();demoDialog.showModal()}demoMode.addEventListener('change',updateDemo);$('#demoOffer').addEventListener('click',()=>openDemo(null));demoForm.addEventListener('submit',e=>{e.preventDefault();$('#demoResult').textContent='Proba completada. '+(demoOffering?'A oferta real quedaría pendente de moderación.':demoMode.value==='local'?'A solicitude real quedaría pendente de confirmación do local.':'Nunha solicitude real, o contacto compartiríase tras verificar o correo e o consentimento.')+' Non se enviou nada nin se reservou ningún artigo.'});
 function showEmpty(msg){const div=element('div','empty');div.append(element('h3','',msg),element('p','','Podes ofrecer un artigo gratuíto ou volver consultar o taboleiro cando haxa novas publicacións.'));const btn=element('button','btn primary','Quero ofrecer algo ↗');btn.type='button';btn.addEventListener('click',()=>offer.showModal());div.append(btn);$('#listado').replaceChildren(div)}
 function render(){
  let list=articles.filter(x=>(category==='todos'||x.categoria===category));
  const q=$('#buscar').value.trim().toLocaleLowerCase('gl');
  if(q)list=list.filter(x=>[x.titulo,x.descripcion,x.condicion].some(t=>String(t||'').toLocaleLowerCase('gl').includes(q)));
  const order=$('#orden').value;list.sort((a,b)=>order==='titulo'?String(a.titulo).localeCompare(String(b.titulo),'gl'):order==='antigos'?String(a.data||'').localeCompare(String(b.data||'')):String(b.data||'').localeCompare(String(a.data||'')));
- const real=list.filter(x=>!x.exemplo).length,demo=list.length-real;$('#demoNotice').hidden=!articles.some(x=>x.exemplo);$('#contador').textContent=(real===1?'1 artigo real':real+' artigos reais')+(demo?' · '+demo+(demo===1?' exemplo':' exemplos'):'');
+ const real=list.filter(x=>!x.exemplo).length,demo=list.length-real;$('#demoNotice').hidden=!articles.some(x=>x.exemplo);$('#demoOffer').hidden=$('#demoNotice').hidden;$('#contador').textContent=(real===1?'1 artigo real':real+' artigos reais')+(demo?' · '+demo+(demo===1?' exemplo':' exemplos'):'');
  const frag=document.createDocumentFragment();
  for(const x of list){
-  const card=element('article','card');const media=element('div','card-image');const photo=photoPath(x.imaxe);
+  const card=element('article','card');const media=element('div','card-image');const demoPhoto=x.exemplo===true&&Object.hasOwn(demoPhotos,x.id)?demoPhotos[x.id]:null;const photo=photoPath(x.imaxe)||demoPhoto?.url;
   const placeholder=()=>{const flag=media.querySelector('.card-flag');media.replaceChildren();const block=element('div','fallback');const logo=document.createElement('img');logo.src='/assets/rama.webp';logo.alt='';block.append(logo,element('span','','Sen fotografía'));media.append(block);if(flag)media.append(flag)};
-  if(photo){const img=document.createElement('img');img.src=photo;img.loading='lazy';img.alt=x.imaxe_alt||'Fotografía do artigo: '+x.titulo;img.onerror=placeholder;media.append(img)}else placeholder();
+  if(photo){const img=document.createElement('img');img.referrerPolicy='no-referrer';img.loading='lazy';img.decoding='async';img.src=photo;img.alt=x.imaxe_alt||'Fotografía do artigo: '+x.titulo;img.onerror=placeholder;media.append(img)}else placeholder();
   const flag=element('span','card-flag'+(x.exemplo?' demo':x.estado==='reservado'?' reservado':''),x.exemplo?'EXEMPLO FICTICIO':x.estado==='reservado'?'RESERVADO':'GRATUÍTO');
   media.append(flag);card.append(media);
   const body=element('div','card-body');body.append(element('span','category',names[x.categoria]||'Outros'),element('h3','',x.titulo));
   if(x.descripcion)body.append(element('p','',x.descripcion));
+  if(demoPhoto){const credit=element('small','demo-photo-credit','Foto orientativa: ');const source=element('a','',demoPhoto.name);source.href=demoPhoto.src;source.rel='noopener noreferrer';source.target='_blank';const license=element('a','',demoPhoto.license);license.href=demoPhoto.lic;license.rel='noopener noreferrer';license.target='_blank';credit.append(source,document.createTextNode(' · '),license);body.append(credit)}
   body.append(element('span','delivery-tag',deliveryNames[x.modalidade]||deliveryNames.directa));
   const bottom=element('div','card-bottom');bottom.append(element('span','condition',x.condicion||'Para compartir'));
-  if(x.exemplo)bottom.append(element('span','reserved-button',x.estado==='reservado'?'Exemplo · reservado':'Exemplo · non dispoñible'));
+  if(x.exemplo){if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado · exemplo'));const trial=element('button','btn primary','Probar ↗');trial.type='button';trial.addEventListener('click',()=>openDemo(x));bottom.append(trial)}
   else if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado'));
   else{const button=element('button','btn primary','Interésame ↗');button.type='button';button.addEventListener('click',()=>{
    interest.querySelector('[name="artigo"]').value=x.titulo;interest.querySelector('[name="identificador"]').value=x.id||'';
@@ -152,7 +159,10 @@ function render(){
 }
 $$('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.category;$$('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
 $('#buscar').addEventListener('input',render);$('#orden').addEventListener('change',render);
-fetch('/content/intercambio.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Non dispoñible');return r.json()}).then(data=>{
+const liveFeed=''; // URL HTTPS /exec de Apps Script, só tras a súa validación.
+async function readFeed(url){const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Non dispoñible');return response.json()}
+async function loadArticles(){const demo=await readFeed('/content/intercambio.json');if(!liveFeed)return demo;const current=await readFeed(liveFeed);if(!Array.isArray(current.items))throw Error('Formato incorrecto');return {items:[...(Array.isArray(demo.items)?demo.items.filter(x=>x.exemplo===true):[]),...current.items.filter(x=>x.exemplo!==true)]}}
+loadArticles().then(data=>{
  articles=(Array.isArray(data.items)?data.items:[]).filter(x=>x&&x.publicado===true&&['dispoñible','reservado'].includes(x.estado)&&names[x.categoria]&&typeof x.titulo==='string');
  render();
 }).catch(e=>{console.warn('Erro ao cargar intercambio',e);$('#contador').textContent='Non dispoñible';showEmpty('Non foi posible cargar o banco de intercambio.')});
@@ -162,10 +172,10 @@ function loadImage(file){
 async function reducedPhoto(file){
  if(!file||!file.type.startsWith('image/'))return file;
  try{
-  const img=await loadImage(file),scale=Math.min(1,1500/Math.max(img.naturalWidth,img.naturalHeight));
+  const img=await loadImage(file),scale=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));
   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-  const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.78));
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.70));
   if(blob)return new File([blob],'fotografia-artigo.jpg',{type:'image/jpeg'});
  }catch(e){console.warn('Non foi posible reducir a fotografía',e)}
  throw new Error('imaxe-non-compatible');

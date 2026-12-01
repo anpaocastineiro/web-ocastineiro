@@ -149,6 +149,9 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:98;back
  .nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;background:var(--paper);padding:19px;border-bottom:2px solid var(--green);box-shadow:0 7px 14px #093f3024;flex-direction:column;align-items:stretch;gap:11px}
  .nav.open{display:flex}.nav>a{padding:11px!important}.nav>a.btn{justify-content:center}
 }
+
+/* Aviso de lanzamento De man en man: non modal, sen dependencias. */
+.dem-promo{position:fixed;right:24px;bottom:24px;z-index:60;width:min(380px,calc(100% - 32px));padding:24px;background:var(--paper);border:2px solid var(--green);border-top:9px solid var(--ochre);border-radius:8px;box-shadow:0 12px 35px #082f2733;color:var(--green)}.dem-promo h2{font:900 34px/1 var(--serif);letter-spacing:-.04em;margin:10px 24px 12px 0}.dem-promo p{font-size:15px;line-height:1.45;margin:0 0 16px}.dem-promo .dem-close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:var(--green);font-size:26px;width:40px;height:40px}.dem-promo .btn{width:100%}.dem-promo .dem-later{margin:12px auto 0;display:block;background:none;border:0;text-decoration:underline;color:var(--green);font-size:13px;font-weight:800}body.modal-open .dem-promo{display:none!important}@media(max-width:640px){.dem-promo{right:16px;bottom:16px;padding:20px}.dem-promo h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -562,4 +565,7 @@ fetch('/content/ideas.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('F
 }).catch(e=>console.warn('Contido CMS non dispoñible:',e));
 })();
 </script>
+
+<aside id="demPromo" class="dem-promo" aria-labelledby="demPromoTitle" hidden><button type="button" class="dem-close" aria-label="Pechar o aviso">×</button><span class="overline">Novo espazo comunitario</span><h2 id="demPromoTitle">De man en man.</h2><p>O que xa non precisas pode ser útil para outra familia. Descubre o noso banco de intercambio gratuíto de libros, roupa, xoguetes e material escolar.</p><a class="btn primary" href="/intercambio.html">Coñece De man en man ↗</a><button type="button" class="dem-later">Agora non</button></aside>
+<script>(()=>{const el=document.getElementById('demPromo'),key='dem-promo-v1',week=7*86400000;let seen=0;try{seen=Number(localStorage.getItem(key))||0}catch{}if(Date.now()-seen<week)return;function dismiss(){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch{}}el.querySelectorAll('button,a').forEach(b=>b.addEventListener('click',dismiss));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&!document.body.classList.contains('modal-open'))dismiss()});setTimeout(()=>{if(!document.body.classList.contains('modal-open')){el.hidden=false;try{localStorage.setItem(key,String(Date.now()))}catch{}}},3000)})();</script>
 </body></html>
