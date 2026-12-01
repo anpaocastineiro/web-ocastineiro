@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7EFE2">
+<meta name="description" content="De man en man, o banco de intercambio gratuíto de O Castiñeiro. Libros, roupa, material escolar e obxectos de crianza para compartir entre familias.">
+<title>De man en man · O Castiñeiro</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<style>
+:root{--green:#0F3D32;--deep:#082F27;--ochre:#EBB23C;--ochre-soft:#F4D478;--pink:#E8A7C1;--cream:#F7EFE2;--paper:#FFF8EC;--mint:#DAE9DB;--ink:#2B2522;--line:#A6B9A9;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--ink);background:var(--cream) url('/assets/paper_noise.png');font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}img{display:block;max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}button:disabled{cursor:not-allowed}
+.container{width:min(1260px,calc(100% - 58px));margin:0 auto}
+.header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid #8EAEA0}.header-wrap{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green)}.brand img{width:65px;height:65px;object-fit:contain}.brand-name{font:900 29px/1 var(--serif);display:block;letter-spacing:-.04em}.brand small{font-size:10px;font-weight:900;letter-spacing:.13em}.nav{display:flex;align-items:center;gap:18px}.nav a{text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav a.current{color:var(--paper);background:var(--green);padding:11px 15px;border-radius:4px}.menu-button{display:none;background:var(--paper);border:1.5px solid var(--green);color:var(--green);border-radius:4px;padding:8px 13px;font-weight:900}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--green)}.hero{padding:53px 0 25px}.hero-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}.hero h1{font:900 clamp(51px,6.4vw,86px)/.97 var(--serif);letter-spacing:-.063em;color:var(--green);margin:12px 0 14px}.hero p{font-size:19px;line-height:1.53;max-width:760px;margin:0}.hero-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:1.5px solid var(--green);border-radius:5px;padding:13px 18px;font-weight:900;font-size:14px;min-height:48px;text-decoration:none}.btn.primary{background:var(--green);color:var(--paper);box-shadow:0 3px 0 var(--deep)}.btn.secondary{background:var(--paper);color:var(--green)}.btn:hover:not(:disabled){filter:brightness(.93)}.btn:disabled{opacity:.6}
+.free-banner{display:inline-flex;align-items:center;gap:8px;margin:22px 0 3px;padding:10px 14px;background:var(--mint);border:1px solid var(--line);border-radius:5px;color:var(--green);font-size:13px;font-weight:800}
+.filter-section{padding:12px 0 24px}.filter-head{display:flex;justify-content:space-between;gap:15px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.filter-head h2{color:var(--green);font:900 31px/1.1 var(--serif);margin:0}.search{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1.5px solid var(--line);border-radius:5px;background:var(--paper)}.search input{border:0;outline:0;background:transparent;min-width:210px;width:300px;max-width:100%;font-size:14px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #A9BAAF;border-radius:6px;padding:10px 12px;color:var(--green);font-size:13px;font-weight:800;background:var(--paper)}.filter[aria-pressed=true]{background:var(--green);color:var(--paper)}.sort-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:13px;flex-wrap:wrap}.sort-row label{color:var(--green);font-size:13px;font-weight:800}.sort-row select{padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:14px 0 35px}.card{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid #C7D2C7;border-radius:9px;overflow:hidden}.card-image{height:250px;position:relative;background:var(--mint);display:flex;align-items:center;justify-content:center}.card-image img{width:100%;height:100%;object-fit:cover}.card-image .fallback{color:var(--green);text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;font-weight:900;font-size:13px}.fallback img{height:100px;width:100px;object-fit:contain}.card-flag{position:absolute;top:14px;left:14px;background:var(--ochre-soft);padding:6px 11px;border:1px solid #A38C55;border-radius:4px;font-size:11px;color:var(--green);font-weight:900}.card-flag.reservado{background:var(--paper)}.card-body{padding:19px 20px 21px;display:flex;flex-direction:column;gap:10px;flex:1}.category{color:var(--green);align-self:flex-start;border-radius:5px;padding:6px 9px;background:var(--mint);font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.card h3{margin:0;color:var(--green);font:900 25px/1.1 var(--serif);letter-spacing:-.03em}.card p{margin:0;font-size:14px;line-height:1.5;white-space:pre-line}.card-bottom{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.condition{font-size:12px;color:#51665C;font-weight:800}.card-bottom .btn{min-height:42px;padding:9px 13px;font-size:13px}.reserved-button{background:#E3E4DF;color:#56665C;border:0;border-radius:4px;padding:12px 15px;font-size:13px;font-weight:800}
+.empty{grid-column:1/-1;background:var(--paper);border:1px dashed var(--line);border-radius:9px;padding:35px;text-align:center}.empty h3{color:var(--green);font:900 30px/1.1 var(--serif);margin:0 0 10px}.empty p{margin:0 auto 15px;max-width:560px}.empty .btn{margin-top:5px}
+.how{margin:12px auto 55px;background:var(--mint);padding:27px;border:1px solid #C1D0C2;border-radius:10px}.how h2{font:900 31px var(--serif);color:var(--green);margin:0 0 14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.steps div{display:flex;gap:10px;align-items:start;color:var(--green);font-weight:700;font-size:13px}.steps strong{font:900 25px var(--serif);flex:none}.rules{padding:0 0 54px}.rules h2{font:900 32px var(--serif);color:var(--green);margin:0 0 13px}.rules p{max-width:850px;margin:0 0 13px}.rules .minor{color:#5C625C;font-size:13px}
+footer{background:var(--green);color:var(--paper);padding:28px 0}.footer-wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}footer a{color:inherit;font-weight:700;font-size:13px}footer p{margin:2px 0;font-size:13px}
+dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);border-radius:8px;padding:0;width:min(620px,calc(100% - 28px));max-height:88vh;overflow-y:auto;box-shadow:5px 7px 0 var(--green)}dialog::backdrop{background:rgba(7,35,27,.64)}.dialog-inner{padding:24px}.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:15px}.dialog-top h2{font:900 32px/1.1 var(--serif);color:var(--green);margin:0}.dialog-close{border:1px solid var(--line);background:var(--paper);border-radius:5px;color:var(--green);font-size:22px;line-height:1;min-width:40px;height:40px}.dialog-intro{font-size:14px;line-height:1.5}form{display:flex;flex-direction:column;gap:13px}form label{font-size:13px;color:var(--green);font-weight:800;display:flex;flex-direction:column;gap:5px}form input:not([type=checkbox]),form textarea,form select{width:100%;padding:11px 12px;min-height:43px;background:#fff;border:1.5px solid var(--green);border-radius:3px;color:var(--ink)}form textarea{min-height:90px;resize:vertical}form input[type=file]{font-size:13px}form .check{flex-direction:row;align-items:start;color:var(--green);font-weight:400;line-height:1.45}form .check input{margin-top:3px;flex:none}form .check a{text-underline-offset:3px}.form-hint{margin:0;color:#52675A;font-size:12px}.form-status{min-height:20px;font-size:13px;font-weight:700;color:var(--green)}.hp-field{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}dialog .btn{width:100%}
+@media(max-width:1040px){.hero-layout{grid-template-columns:1fr}.hero-actions{justify-content:flex-start}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.container{width:calc(100% - 36px)}.menu-button{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:14px 20px;border-bottom:2px solid var(--green);flex-direction:column;align-items:stretch;box-shadow:0 8px 18px #103d3230}.nav.open{display:flex}.nav a{padding:10px 5px}}
+@media(max-width:640px){.container{width:calc(100% - 28px)}.brand img{height:53px;width:53px}.brand-name{font-size:24px}.brand small{font-size:8px}.header-wrap{min-height:72px}.hero{padding:34px 0 20px}.hero h1{font-size:clamp(47px,12.5vw,70px)}.hero p{font-size:16px}.hero-actions{width:100%}.hero-actions .btn{flex:1 1 160px}.cards{grid-template-columns:1fr}.card-image{height:235px}.filter-head{align-items:stretch}.search,.search input{width:100%}.steps{grid-template-columns:1fr}.how{margin-bottom:38px;padding:19px}.filter{padding:10px 9px}.dialog-inner{padding:17px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container header-wrap">
+ <a href="/" class="brand" aria-label="Volver á portada de O Castiñeiro"><img src="/assets/castineiro.webp" alt=""><span><span class="brand-name">O Castiñeiro</span><small>ASOCIACIÓN DE FAMILIAS</small></span></a>
+ <button class="menu-button" id="menuButton" type="button" aria-controls="mainNavigation" aria-expanded="false">☰ Menú</button>
+ <nav id="mainNavigation" class="nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/#participa">Participa</a><a href="/#encontros">Encontros</a><a href="/#ideas">Ideas en marcha</a><a href="/#grupos">Bota unha man</a><a href="/intercambio.html" class="current" aria-current="page">De man en man</a><a href="/#transparencia">Transparencia</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="container">
+ <div class="hero-layout"><div><span class="kicker">Compartimos · Reutilizamos · Coidamos</span><h1>De man en man.</h1><p>O que xa non precisas pode virlle ben a outra familia. Compartimos libros, roupa, material escolar, xoguetes e obxectos de crianza. <strong>Sempre gratuíto, sen cartos polo medio.</strong></p></div>
+ <div class="hero-actions"><button class="btn primary" type="button" id="openOffer">＋ Quero ofrecer algo</button><button class="btn secondary" type="button" id="focusSearch">⌕ Busco algo</button></div></div>
+ <div class="free-banner">✳ Non hai vendas, prezos nin comisións. É un intercambio solidario e gratuíto.</div>
+</div></section>
+<section class="filter-section" id="artigos"><div class="container">
+ <div class="filter-head"><h2>O que estamos compartindo</h2><label class="search">⌕ <input id="buscar" type="search" placeholder="Buscar un artigo..." aria-label="Buscar un artigo"></label></div>
+ <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoría">
+  <button type="button" class="filter" data-category="todos" aria-pressed="true">Todos</button>
+  <button type="button" class="filter" data-category="libros" aria-pressed="false">Libros</button>
+  <button type="button" class="filter" data-category="material" aria-pressed="false">Material escolar</button>
+  <button type="button" class="filter" data-category="roupa" aria-pressed="false">Roupa</button>
+  <button type="button" class="filter" data-category="crianza" aria-pressed="false">Crianza</button>
+  <button type="button" class="filter" data-category="xoguetes" aria-pressed="false">Xoguetes</button>
+  <button type="button" class="filter" data-category="outros" aria-pressed="false">Outros</button>
+ </div>
+ <div class="sort-row"><span class="kicker" id="contador" role="status">Consultando artigos…</span><label>Ordenar por: <select id="orden" aria-label="Ordenar artigos"><option value="recentes">Máis recentes</option><option value="antigos">Máis antigos</option><option value="titulo">Nome (A–Z)</option></select></label></div>
+ <div id="listado" class="cards" aria-live="polite"><div class="empty"><h3>Cargando o banco de intercambio…</h3></div></div>
+</div></section>
+<section class="container"><div class="how"><h2>Como funciona?</h2><div class="steps">
+ <div><strong>01</strong><span>Ofreces algo de balde a través dun formulario, con fotografía se queres.</span></div>
+ <div><strong>02</strong><span>A ANPA revisa a proposta e publícaa sen os teus datos persoais.</span></div>
+ <div><strong>03</strong><span>Outra familia pulsa «Interésame» e a ANPA ponvos en contacto.</span></div>
+ <div><strong>04</strong><span>Acordades a entrega directamente e retiramos o artigo do taboleiro.</span></div>
+ </div></div></section>
+<section class="rules"><div class="container"><h2>Compartir con coidado.</h2><p>Este espazo é para <strong>doazóns completamente gratuítas</strong>. Os obxectos deben estar limpos, en bo estado e ser seguros. A ANPA non almacena nin transporta materiais, e revisa as publicacións antes de facelas visibles.</p>
+ <p class="minor">Non se admiten produtos alimentarios, medicamentos, artigos danados nin sistemas de retención infantil para coches de segunda man. Nas fotografías evita mostrar persoas, nomes de crianzas, etiquetas con datos e enderezos. A ANPA poderá rexeitar publicacións que non cumpran estas condicións.</p>
+ <p class="minor">Non se publican nomes, teléfonos nin correos das familias. A participación é voluntaria e non require ser socia da ANPA.</p></div></section>
+</main>
+<footer><div class="container footer-wrap"><div><strong>O Castiñeiro · De man en man</strong><p>Falamos · Escoitamos · Facemos</p></div><div><a href="/privacidade.html">Política de privacidade</a> · <a href="/">Volver á web</a></div></div></footer>
+<dialog id="modalOfrecer" aria-labelledby="offerTitle"><div class="dialog-inner">
+ <div class="dialog-top"><h2 id="offerTitle">Quero ofrecer algo</h2><button class="dialog-close" type="button" data-close="modalOfrecer" aria-label="Pechar">×</button></div>
+ <p class="dialog-intro">Grazas por compartir! Envía a túa proposta e a ANPA revisaraa. <strong>Non se publica automaticamente</strong>. O teu contacto só o utilizará a asociación para xestionar o intercambio.</p>
+ <form name="intercambio-ofrecer" method="POST" action="/__forms.html" enctype="multipart/form-data">
+  <input type="hidden" name="form-name" value="intercambio-ofrecer"><input type="hidden" name="subject" value="[WEB ANPA] De man en man - Nova oferta">
+  <p class="hp-field" aria-hidden="true"><label>Deixar baleiro<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label>Que queres compartir? <input name="titulo" required maxlength="100" placeholder="Ex.: Abrigo impermeable de 8 anos"></label>
+  <label>Categoría <select name="categoria" required><option value="">Escolle unha categoría</option><option value="libros">Libros</option><option value="material">Material escolar</option><option value="roupa">Roupa</option><option value="crianza">Crianza (non cadeiras de coche)</option><option value="xoguetes">Xoguetes</option><option value="outros">Outros</option></select></label>
+  <label>Estado <select name="condicion" required><option value="">Escolle o estado</option><option value="Moi bo estado">Moi bo estado</option><option value="Bo estado">Bo estado</option><option value="Sinais de uso">Sinais de uso (funcional e seguro)</option></select></label>
+  <label>Descrición <textarea name="descripcion" required maxlength="750" placeholder="Talle ou idade, características e calquera detalle útil. Non incluír datos persoais."></textarea></label>
+  <label>Fotografía (recomendada) <input name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
+  <p class="form-hint">Unha foto do obxecto, sen persoas nin datos identificativos. Se é grande, intentaremos reducila antes do envío. Máximo 6 MB tras a redución.</p>
+  <label>O teu nome <input name="nome" required maxlength="90" autocomplete="name" placeholder="Como podemos chamarte?"></label>
+  <label>Correo electrónico de contacto <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="correo@exemplo.gal"></label>
+  <label>Teléfono (opcional) <input name="telefono" type="tel" maxlength="30" autocomplete="tel"></label>
+  <label class="check"><input name="informacion_privacidade" type="checkbox" required value="si"><span>Lin a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">información de privacidade</a> e solicito á ANPA que xestione esta oferta e me contacte para coordinar a entrega.</span></label>
+  <button class="btn primary" type="submit">Enviar oferta gratuíta ↗</button><p class="form-status" role="status" aria-live="polite"></p>
+ </form>
+</div></dialog>
+<dialog id="modalInterese" aria-labelledby="interestTitle"><div class="dialog-inner">
+ <div class="dialog-top"><h2 id="interestTitle">Interésame este artigo</h2><button class="dialog-close" type="button" data-close="modalInterese" aria-label="Pechar">×</button></div>
+ <p class="dialog-intro">Artigo: <strong id="artigoEscollido"></strong>. É completamente gratuíto. A ANPA recibirá a túa solicitude e axudará a contactar coa familia que o ofrece.</p>
+ <form name="intercambio-interese" method="POST" action="/__forms.html">
+  <input type="hidden" name="form-name" value="intercambio-interese"><input type="hidden" name="subject" value="[WEB ANPA] De man en man - Interese nun artigo">
+  <input type="hidden" name="artigo" value=""><input type="hidden" name="identificador" value="">
+  <p class="hp-field" aria-hidden="true"><label>Deixar baleiro<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label>O teu nome <input name="nome" required maxlength="90" autocomplete="name"></label>
+  <label>Correo electrónico de contacto <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="correo@exemplo.gal"></label>
+  <label>Mensaxe (opcional) <textarea name="mensaxe" maxlength="400" placeholder="Se precisas aclarar algo do artigo, podes contalo aquí."></textarea></label>
+  <label class="check"><input name="informacion_privacidade" type="checkbox" required value="si"><span>Lin a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">información de privacidade</a> e solicito á ANPA que xestione o meu interese neste artigo.</span></label>
+  <button class="btn primary" type="submit">Solicitar artigo gratuíto ↗</button><p class="form-status" role="status" aria-live="polite"></p>
+ </form>
+</div></dialog>
+<script>
+(()=>{'use strict';
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const menu=$('#mainNavigation'), menuBtn=$('#menuButton');
+menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
+$$('.nav a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+const offer=$('#modalOfrecer'),interest=$('#modalInterese');
+$('#openOffer').addEventListener('click',()=>offer.showModal());
+$('#focusSearch').addEventListener('click',()=>{$('#artigos').scrollIntoView({behavior:'smooth'});$('#buscar').focus({preventScroll:true})});
+$$('[data-close]').forEach(x=>x.addEventListener('click',()=>$('#'+x.dataset.close).close()));
+for(const d of [offer,interest])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+const names={libros:'Libros',material:'Material escolar',roupa:'Roupa',crianza:'Crianza',xoguetes:'Xoguetes',outros:'Outros'};
+let articles=[],category='todos';
+function photoPath(v){return typeof v==='string' && /^\/assets\/uploads\/[^?#"'<>\\]+\.(jpe?g|png|webp)$/i.test(v)?v:''}
+function element(tag,klass,value){const e=document.createElement(tag);if(klass)e.className=klass;if(value!==undefined)e.textContent=value;return e}
+function showEmpty(msg){const div=element('div','empty');div.append(element('h3','',msg),element('p','','Podes ofrecer un artigo gratuíto ou volver consultar o taboleiro cando haxa novas publicacións.'));const btn=element('button','btn primary','Quero ofrecer algo ↗');btn.type='button';btn.addEventListener('click',()=>offer.showModal());div.append(btn);$('#listado').replaceChildren(div)}
+function render(){
+ let list=articles.filter(x=>(category==='todos'||x.categoria===category));
+ const q=$('#buscar').value.trim().toLocaleLowerCase('gl');
+ if(q)list=list.filter(x=>[x.titulo,x.descripcion,x.condicion].some(t=>String(t||'').toLocaleLowerCase('gl').includes(q)));
+ const order=$('#orden').value;list.sort((a,b)=>order==='titulo'?String(a.titulo).localeCompare(String(b.titulo),'gl'):order==='antigos'?String(a.data||'').localeCompare(String(b.data||'')):String(b.data||'').localeCompare(String(a.data||'')));
+ $('#contador').textContent=list.length===1?'1 artigo':list.length+' artigos';
+ const frag=document.createDocumentFragment();
+ for(const x of list){
+  const card=element('article','card');const media=element('div','card-image');const photo=photoPath(x.imaxe);
+  const placeholder=()=>{media.replaceChildren();const block=element('div','fallback');const logo=document.createElement('img');logo.src='/assets/rama.webp';logo.alt='';block.append(logo,element('span','','Sen fotografía'));media.append(block)};
+  if(photo){const img=document.createElement('img');img.src=photo;img.loading='lazy';img.alt=x.imaxe_alt||'Fotografía do artigo: '+x.titulo;img.onerror=placeholder;media.append(img)}else placeholder();
+  const flag=element('span','card-flag'+(x.estado==='reservado'?' reservado':''),x.estado==='reservado'?'RESERVADO':'GRATUÍTO');
+  media.append(flag);card.append(media);
+  const body=element('div','card-body');body.append(element('span','category',names[x.categoria]||'Outros'),element('h3','',x.titulo));
+  if(x.descripcion)body.append(element('p','',x.descripcion));
+  const bottom=element('div','card-bottom');bottom.append(element('span','condition',x.condicion||'Para compartir'));
+  if(x.estado==='reservado')bottom.append(element('span','reserved-button','Reservado'));
+  else{const button=element('button','btn primary','Interésame ↗');button.type='button';button.addEventListener('click',()=>{
+   interest.querySelector('[name="artigo"]').value=x.titulo;interest.querySelector('[name="identificador"]').value=x.id||'';
+   $('#artigoEscollido').textContent=x.titulo;interest.showModal()
+  });bottom.append(button)}body.append(bottom);card.append(body);frag.append(card);
+ }
+ if(!list.length){showEmpty(articles.length?'Non atopamos artigos para esa busca.':'Aínda non hai artigos publicados.');return}
+ $('#listado').replaceChildren(frag);
+}
+$$('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.category;$$('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
+$('#buscar').addEventListener('input',render);$('#orden').addEventListener('change',render);
+fetch('/content/intercambio.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Non dispoñible');return r.json()}).then(data=>{
+ articles=(Array.isArray(data.items)?data.items:[]).filter(x=>x&&x.publicado===true&&['dispoñible','reservado'].includes(x.estado)&&names[x.categoria]&&typeof x.titulo==='string');
+ render();
+}).catch(e=>{console.warn('Erro ao cargar intercambio',e);$('#contador').textContent='Non dispoñible';showEmpty('Non foi posible cargar o banco de intercambio.')});
+function loadImage(file){
+ return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Imaxe non compatible'))};img.src=u})
+}
+async function reducedPhoto(file){
+ if(!file||!file.type.startsWith('image/'))return file;
+ try{
+  const img=await loadImage(file),scale=Math.min(1,1500/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.78));
+  if(blob&&blob.size<file.size)return new File([blob],'fotografia-artigo.jpg',{type:'image/jpeg'});
+ }catch(e){console.warn('Non foi posible reducir a fotografía',e)}
+ return file;
+}
+async function sendForm(form){
+ const status=form.querySelector('[role="status"]'),submit=form.querySelector('[type="submit"]');
+ if(!form.reportValidity())return;
+ status.textContent='Enviando solicitude…';submit.disabled=true;
+ try{
+  const data=new FormData(form);
+  if(form.name==='intercambio-ofrecer'){
+   const f=form.elements.namedItem('foto').files[0];
+   if(f){const reduced=await reducedPhoto(f);if(reduced.size>6*1024*1024)throw new Error('imaxe-demasiado-grande');data.set('foto',reduced,reduced.name)}
+  }
+  const response=await fetch('/__forms.html',{method:'POST',body:data});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const action=form.name==='intercambio-ofrecer'?'Oferta recibida. A ANPA revisaraa e contactarache se precisa algo. Non se publicará ata que a validemos.':'Solicitude recibida. A ANPA contactará contigo para coordinar o intercambio.';
+  form.reset();status.textContent=action;
+ }catch(error){
+  status.textContent=error.message==='imaxe-demasiado-grande'?'A fotografía é demasiado grande. Proba cunha imaxe máis pequena (máximo 6 MB).':'Non se puido enviar a solicitude. Proba máis tarde ou escribe á ANPA.';
+  console.warn('Erro ao enviar intercambio',error);
+ }finally{submit.disabled=false}
+}
+for(const form of [document.forms['intercambio-ofrecer'],document.forms['intercambio-interese']])form.addEventListener('submit',e=>{e.preventDefault();sendForm(form)});
+})();
+</script>
+</body></html>
