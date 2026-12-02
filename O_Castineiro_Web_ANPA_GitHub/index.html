@@ -526,6 +526,9 @@ if(avisoAsemblea){
    const detalles=document.getElementById('convocatoriaDetalles');
    if(detalles){
     detalles.replaceChildren();
+    if(typeof evento.descripcion==='string'&&evento.descripcion.trim()){
+     const descricion=document.createElement('p');descricion.textContent=evento.descripcion.trim();detalles.append(descricion);
+    }
     if(typeof evento.orde_dia==='string'&&evento.orde_dia.trim()){
      const label=document.createElement('strong');label.textContent='Orde do día';detalles.append(label);
      const texto=document.createElement('p');texto.textContent=evento.orde_dia.trim();texto.style.whiteSpace='pre-line';detalles.append(texto);
