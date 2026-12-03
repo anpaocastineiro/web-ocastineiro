@@ -30,6 +30,33 @@
  panel.append(heading,intro,row,hint,status);
  const footer=document.querySelector('footer');
  if(footer)footer.after(panel);else document.body.append(panel);
+
+ // Compartir a dirección pública literal, sen depender do formato do navegador.
+ const shareUrl='https://ocastiñeiro.gal';
+ const shareCopy={
+  gl:['Comparte a nosa web','Copiar ligazón','Ligazón copiada.','Selecciona e copia a ligazón.'],
+  es:['Comparte nuestra web','Copiar enlace','Enlace copiado.','Selecciona y copia el enlace.'],
+  en:['Share our website','Copy link','Link copied.','Select and copy the link.'],
+  ar:['شارك موقعنا','نسخ الرابط','تم نسخ الرابط.','حدّد الرابط وانسخه.'],
+  pt:['Partilha o nosso site','Copiar ligação','Ligação copiada.','Seleciona e copia a ligação.'],
+  fr:['Partagez notre site','Copier le lien','Lien copié.','Sélectionnez et copiez le lien.'],
+  uk:['Поділіться нашим сайтом','Копіювати посилання','Посилання скопійовано.','Виберіть і скопіюйте посилання.']
+ };
+ style.textContent+='.oc-share{border-bottom:1px solid #6B8C7A;padding:0 0 16px;margin:0 0 18px}.oc-share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.oc-share input{font:inherit;color:#FFF8EC;background:transparent;border:1px solid #B9C9BD;border-radius:4px;padding:8px 10px;min-height:44px;width:220px;max-width:100%;box-sizing:border-box}.oc-share button{font:inherit;font-weight:700;color:#0F3D32;background:#FFF8EC;border:1px solid #B9C9BD;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}.oc-share button:focus-visible,.oc-share input:focus-visible{outline:2px solid #f4ce75;outline-offset:3px}.oc-share-status{min-height:0;margin:6px 0 0!important;font-size:12px}';
+ const share=make('div','oc-share');share.dataset.noTranslate='true';
+ const shareLabel=make('label','',shareCopy.gl[0]);shareLabel.htmlFor='oc-share-url';
+ const shareRow=make('div','oc-share-row');
+ const shareInput=make('input');shareInput.id='oc-share-url';shareInput.type='text';shareInput.readOnly=true;shareInput.value=shareUrl;shareInput.dir='ltr';
+ const shareButton=make('button','',shareCopy.gl[1]);shareButton.type='button';
+ const shareStatus=make('p','oc-share-status','');shareStatus.setAttribute('role','status');
+ shareRow.append(shareInput,shareButton);share.append(shareLabel,shareRow,shareStatus);panel.prepend(share);
+ function shareText(lang){const t=shareCopy[lang]||shareCopy.gl;shareLabel.textContent=t[0];shareButton.textContent=t[1];shareStatus.textContent='';}
+ shareInput.addEventListener('focus',()=>shareInput.select());
+ shareButton.addEventListener('click',async()=>{
+  const t=shareCopy[root.lang]||shareCopy.gl;
+  try{await navigator.clipboard.writeText(shareUrl);shareStatus.textContent=t[2];}
+  catch{shareInput.focus();shareInput.select();shareStatus.textContent=t[3];}
+ });
  let privacyNote=null;
  if(privacy){
   const main=document.querySelector('main');
@@ -90,6 +117,7 @@
  }
  const observer=new MutationObserver(()=>{if(current==='gl'||frame)return;frame=requestAnimationFrame(()=>{frame=0;apply();});});
  function panelText(lang){
+  shareText(lang);
   const t=copy[lang];panel.lang=lang;panel.dir=lang==='ar'?'rtl':'ltr';heading.textContent=t[0];intro.textContent=t[1];label.textContent=t[2];hint.textContent=t[3];status.textContent='';
   if(privacyNote){privacyNote.hidden=lang==='gl';privacyNote.lang=lang;privacyNote.dir=lang==='ar'?'rtl':'ltr';privacyNote.replaceChildren(document.createTextNode(t[6]+' '));const mail=make('a','','anpa.o.castineiro@gmail.com');mail.href='mailto:anpa.o.castineiro@gmail.com';mail.dir='ltr';privacyNote.append(mail);}
  }
