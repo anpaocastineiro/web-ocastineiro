@@ -27,7 +27,9 @@
  row.append(icon,label,select);
  const hint=make('small','',copy.gl[3]);hint.id='oc-lang-hint';select.setAttribute('aria-describedby',hint.id);
  const status=make('p','oc-lang-status','');status.setAttribute('role','status');
- panel.append(heading,intro,row,hint,status);
+ const languageBlock=make('div','oc-language-block');
+ languageBlock.append(heading,intro,row,hint,status);
+ panel.append(languageBlock);
  const footer=document.querySelector('footer');
  if(footer)footer.after(panel);else document.body.append(panel);
 
@@ -42,15 +44,25 @@
   fr:['Partagez notre site','Copier le lien','Lien copié.','Sélectionnez et copiez le lien.'],
   uk:['Поділіться нашим сайтом','Копіювати посилання','Посилання скопійовано.','Виберіть і скопіюйте посилання.']
  };
- style.textContent+='.oc-share{border-bottom:1px solid #6B8C7A;padding:0 0 16px;margin:0 0 18px}.oc-share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.oc-share input{font:inherit;color:#FFF8EC;background:transparent;border:1px solid #B9C9BD;border-radius:4px;padding:8px 10px;min-height:44px;width:220px;max-width:100%;box-sizing:border-box}.oc-share button{font:inherit;font-weight:700;color:#0F3D32;background:#FFF8EC;border:1px solid #B9C9BD;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}.oc-share button:focus-visible,.oc-share input:focus-visible{outline:2px solid #f4ce75;outline-offset:3px}.oc-share-status{min-height:0;margin:6px 0 0!important;font-size:12px}';
+ style.textContent+='.oc-lang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px);padding-top:30px;padding-bottom:30px}.oc-language-block{min-width:0;padding:8px 0}.oc-share{min-width:0;background:#F7EFE2;color:#0F3D32;padding:20px 22px;border:1px solid #D6D4BE;box-sizing:border-box}.oc-lang .oc-share h2{color:#0F3D32;font:900 clamp(24px,3vw,34px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0 0 9px}.oc-share .oc-share-intro{font-size:14px;line-height:1.5;margin:0 0 15px}.oc-lang .oc-share label{color:#0F3D32}.oc-share .oc-share-status{color:#0F3D32}.oc-share .oc-share-status:empty,.oc-language-block .oc-lang-status:empty{display:none}@media(max-width:740px){.oc-lang{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:72px}.oc-share{padding:18px}.oc-language-block{padding:0}}.oc-share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.oc-share input{font:inherit;color:#0F3D32;background:#FFF8EC;border:1px solid #657C6E;border-radius:4px;padding:8px 10px;min-height:44px;flex:1 1 175px;width:175px;max-width:100%;min-width:0;box-sizing:border-box}.oc-share button{font:inherit;font-weight:700;color:#FFF8EC;background:#0F3D32;border:1px solid #0F3D32;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;max-width:100%}.oc-share button:hover{background:#087248}.oc-share button:focus-visible,.oc-share input:focus-visible{outline:2px solid #f4ce75;outline-offset:3px}.oc-share-status{min-height:0;margin:6px 0 0!important;font-size:12px}';
  const share=make('div','oc-share');share.dataset.noTranslate='true';
- const shareLabel=make('label','',shareCopy.gl[0]);shareLabel.htmlFor='oc-share-url';
+ const shareIntroCopy={
+  gl:'Fai que O Castiñeiro chegue a máis familias. Comparte a ligazón!',
+  es:'Haz que O Castiñeiro llegue a más familias. ¡Comparte el enlace!',
+  en:'Help O Castiñeiro reach more families. Share the link!',
+  ar:'ساعد O Castiñeiro على الوصول إلى مزيد من العائلات. شارك الرابط!',
+  pt:'Ajuda O Castiñeiro a chegar a mais famílias. Partilha a ligação!',
+  fr:'Aidez O Castiñeiro à toucher plus de familles. Partagez le lien !',
+  uk:'Допоможіть O Castiñeiro охопити більше родин. Поділіться посиланням!'
+ };
+ const shareLabel=make('h2','',shareCopy.gl[0]+'!');shareLabel.id='oc-share-title';
+ const shareIntro=make('p','oc-share-intro',shareIntroCopy.gl);
  const shareRow=make('div','oc-share-row');
- const shareInput=make('input');shareInput.id='oc-share-url';shareInput.type='text';shareInput.readOnly=true;shareInput.value=shareUrl;shareInput.dir='ltr';
+ const shareInput=make('input');shareInput.id='oc-share-url';shareInput.type='text';shareInput.readOnly=true;shareInput.value=shareUrl;shareInput.dir='ltr';shareInput.setAttribute('aria-labelledby','oc-share-title');
  const shareButton=make('button','',shareCopy.gl[1]);shareButton.type='button';
  const shareStatus=make('p','oc-share-status','');shareStatus.setAttribute('role','status');
- shareRow.append(shareInput,shareButton);share.append(shareLabel,shareRow,shareStatus);panel.prepend(share);
- function shareText(lang){const t=shareCopy[lang]||shareCopy.gl;shareLabel.textContent=t[0];shareButton.textContent=t[1];shareStatus.textContent='';}
+ shareRow.append(shareInput,shareButton);share.append(shareLabel,shareIntro,shareRow,shareStatus);panel.prepend(share);
+ function shareText(lang){const t=shareCopy[lang]||shareCopy.gl;shareLabel.textContent=lang==='ar'?t[0]+'!':lang==='es'?'¡'+t[0]+'!':lang==='fr'?t[0]+' !':t[0]+'!';shareIntro.textContent=shareIntroCopy[lang]||shareIntroCopy.gl;shareButton.textContent=t[1];shareStatus.textContent='';}
  shareInput.addEventListener('focus',()=>shareInput.select());
  shareButton.addEventListener('click',async()=>{
   const t=shareCopy[root.lang]||shareCopy.gl;
