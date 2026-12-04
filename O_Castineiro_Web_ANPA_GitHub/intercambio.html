@@ -27,6 +27,28 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
 .delivery-tag{display:block;color:var(--green);font-size:13px;font-weight:700;margin:7px 0}.exchange-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.exchange-mode{border:1px solid #b9c9bd;padding:17px;border-radius:12px;background:var(--paper)}.exchange-mode h3{margin:0 0 7px;font-size:19px;color:var(--green)}.exchange-mode p{margin:0;font-size:14px}.demo-note{border:1px dashed #b9c9bd;padding:12px;margin:12px 0;color:var(--green);font-size:14px}.card-flag.demo{background:#e8d5a5;color:#103d32}@media(max-width:640px){.exchange-modes{grid-template-columns:1fr}}
 
 .demo-photo-credit{font-size:11px;color:#51665C;line-height:1.4}.demo-photo-credit a{text-underline-offset:2px}
+
+/* Identidade gráfica compartida coa portada; só afecta á cabeceira do intercambio. */
+.hero{padding:clamp(22px,3.8vw,42px) 0 22px}
+.exchange-poster{background:var(--ochre);border:1.5px solid var(--green);border-radius:5px;box-shadow:5px 5px 0 rgba(15,61,50,.17);padding:clamp(22px,3.2vw,40px);color:var(--green)}
+.exchange-poster>.kicker{display:flex;align-items:center;gap:10px;line-height:1.5}
+.exchange-poster>.kicker:before{content:'';flex:none;width:26px;height:5px;background:var(--green)}
+.exchange-poster .hero-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,54px);margin-top:16px}
+.exchange-heading{display:grid;grid-template-columns:minmax(0,max-content) minmax(64px,140px);justify-content:start;align-items:center;gap:clamp(12px,2.4vw,32px);min-width:0}
+.exchange-poster h1{font-size:clamp(44px,6.1vw,88px);line-height:.94;margin:0;letter-spacing:-.065em;width:fit-content}
+.exchange-poster h1 span{display:block;font-size:1.08em;white-space:nowrap}
+.exchange-underline{display:block;width:min(95%,320px);height:13px;margin-top:10px;color:var(--green)}
+.exchange-seal{width:100%;max-width:140px;justify-self:center;display:block;color:var(--green)}
+.exchange-intro{min-width:0}.exchange-intro h2{font:900 clamp(25px,2.9vw,38px)/1.08 var(--serif);letter-spacing:-.035em;margin:0 0 11px;color:var(--green)}
+.exchange-poster .exchange-intro p{font-size:16px;line-height:1.5;margin:0;color:var(--green)}
+.exchange-poster .hero-actions{justify-content:flex-start;gap:10px;margin-top:17px}
+.exchange-poster .hero-actions .btn{max-width:100%;text-align:center}
+.exchange-poster .exchange-intro .exchange-note{font-size:12px;font-weight:600;margin-top:11px}
+.exchange-poster button:focus-visible{outline-color:var(--green)}
+@media(min-width:901px) and (max-width:1100px){.exchange-poster h1{font-size:clamp(44px,5.3vw,65px)}.exchange-heading{grid-template-columns:minmax(0,max-content) minmax(64px,110px)}}
+@media(max-width:900px){.exchange-poster .hero-layout{grid-template-columns:1fr;gap:18px}.exchange-heading{grid-template-columns:minmax(0,max-content) minmax(64px,140px);gap:clamp(12px,4vw,35px)}.exchange-poster h1{font-size:clamp(36px,8.5vw,72px)}.exchange-intro{max-width:680px}}
+@media(max-width:600px){.exchange-poster{padding:22px}.exchange-heading{grid-template-columns:minmax(0,max-content) minmax(54px,100px);gap:12px}.exchange-poster h1{font-size:clamp(30px,8.6vw,50px)}.exchange-seal{max-width:100px}.exchange-poster .hero-actions .btn{flex:1 1 150px}}
+@media(max-width:360px){.exchange-poster{padding:17px}.exchange-heading{grid-template-columns:minmax(0,max-content) 58px;gap:10px}.exchange-poster h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -36,10 +58,12 @@ dialog{background:var(--paper);color:var(--ink);border:2px solid var(--green);bo
  <nav id="mainNavigation" class="nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/#participa">Participa</a><a href="/#encontros">Encontros</a><a href="/#ideas">Ideas en marcha</a><a href="/#grupos">Bota unha man</a><a href="/intercambio.html" class="current" aria-current="page">De man en man</a><a href="/#transparencia">Transparencia</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="container">
- <div class="hero-layout"><div><span class="kicker">Compartimos · Reutilizamos · Coidamos</span><h1>De man en man.</h1><p>O que xa non precisas pode virlle ben a outra familia. Compartimos libros, roupa, material escolar, xoguetes e obxectos de crianza. <strong>Sempre gratuíto, sen cartos polo medio.</strong></p></div>
- <div class="hero-actions"><button class="btn primary" type="button" id="openOffer">＋ Quero ofrecer algo</button><button class="btn secondary" type="button" id="focusSearch">⌕ Busco algo</button></div></div>
- <div class="free-banner">✳ Non hai vendas, prezos nin comisións. É un intercambio solidario e gratuíto.</div>
+<section class="hero" aria-labelledby="exchange-title"><div class="container">
+<div class="exchange-poster"><span class="kicker">Apoio mutuo · Banco de intercambio</span>
+<div class="hero-layout"><div class="exchange-heading"><div><h1 id="exchange-title" data-no-translate="true" lang="gl" dir="ltr">De man <span>en man.</span></h1><svg class="exchange-underline" viewBox="0 0 270 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8Q100 -2 236 7M17 16Q106 7 179 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+<svg class="exchange-seal" viewBox="0 0 164 164" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M14 71 A68 68 0 0 1 133 32 L145 49 M117 46 L145 49 L145 20"/><path d="M150 91 A68 68 0 0 1 31 130 L19 113 M47 116 L19 113 L19 142"/></g><path d="M82 112C68 98 43 84 47 67C51 49 73 49 82 66C91 49 113 49 117 67C121 84 96 98 82 112Z" fill="currentColor"/></svg></div>
+<div class="exchange-intro"><h2>Compartir tamén é coidar.</h2><p>O que xa non precisas pode virlle ben a outra familia. Compartimos libros, roupa, material escolar, xoguetes e obxectos de crianza.</p>
+<div class="hero-actions"><button class="btn primary" type="button" id="openOffer">＋ Quero ofrecer algo</button><button class="btn secondary" type="button" id="focusSearch">⌕ Busco algo</button></div><p class="exchange-note">Sen vendas, prezos nin comisións.</p></div></div></div>
 </div></section>
 <section class="filter-section" id="artigos"><div class="container">
  <div class="filter-head"><h2>O que estamos compartindo</h2><label class="search">⌕ <input id="buscar" type="search" placeholder="Buscar un artigo..." aria-label="Buscar un artigo"></label></div>
