@@ -9,7 +9,7 @@ for(const folder of ['assets','admin'])await cp(path.join(root,folder),path.join
  for(const name of ['index.html','iniciativas.html','intercambio.html','privacidade.html']){
    const target=path.join(out,name),html=await readFile(target,'utf8');
    if(!/<\/body>/i.test(html))throw Error('Páxina sen peche do body: '+name);
-   await writeFile(target,html.replace(/<\/body>/i,'<style>body:has(> #nl-badge-frame){position:relative}body:has(> #nl-badge-frame)::after{content:"";display:block;height:68px}body > #nl-badge-frame{position:absolute!important;right:50%!important;transform:translateX(50%);max-width:100%}</style><script src="/assets/i18n.js" defer></script>\n</body>'));
+   await writeFile(target,html.replace(/<\/body>/i,'<style>body:has(> #nl-badge-frame){position:relative}body:has(> #nl-badge-frame)::after{content:"";display:block;height:68px}body > #nl-badge-frame{position:absolute!important;right:50%!important;transform:translateX(50%);max-width:100%}body > #nl-badge-frame[style*="height: 64px"]{transform:translateX(50%) scale(.84);filter:hue-rotate(-43deg) saturate(.85) brightness(1.35)}</style><script src="/assets/i18n.js" defer></script>\n</body>'));
  }
 
 async function readItems(folder){const dir=path.join(root,'content',folder);const files=(await readdir(dir)).filter(n=>n.endsWith('.json')).sort(),items=[];for(const file of files){const item=JSON.parse(await readFile(path.join(dir,file),'utf8'));if(item.publicado!==true)continue;item.id=file.replace(/\.json$/,'');items.push(item)}return items}
